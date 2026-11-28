@@ -1,0 +1,239 @@
+[
+  {
+    "ref": "MSA-Nimbus-2026",
+    "vendor": "Nimbus Cloud Services Pvt Ltd",
+    "department": "IT",
+    "effective": "2026-01-01",
+    "expiry": "2026-12-31",
+    "cap": 40,
+    "cap_item": "Cloud hosting - standard instance",
+    "cap_unit": "instance-month",
+    "payment_days": 30,
+    "items": [
+      {
+        "description": "Cloud hosting - standard instance",
+        "unit": "instance-month",
+        "rate": 12500
+      },
+      {
+        "description": "Managed backup",
+        "unit": "TB-month",
+        "rate": 3200
+      },
+      {
+        "description": "Premium support",
+        "unit": "hour",
+        "rate": 1800
+      }
+    ],
+    "clauses": {
+      "validity": "Clause 2 Term and Validity",
+      "rates": "Clause 3 Rates and Taxes",
+      "volume_cap": "Clause 4 Volume Cap",
+      "payment_terms": "Clause 5 Payment Terms"
+    }
+  },
+  {
+    "ref": "MSA-Brightwave-2026",
+    "vendor": "Brightwave Software Pvt Ltd",
+    "department": "IT",
+    "effective": "2026-04-01",
+    "expiry": "2027-03-31",
+    "cap": 250,
+    "cap_item": "Enterprise software licence",
+    "cap_unit": "seat-month",
+    "payment_days": 45,
+    "items": [
+      {
+        "description": "Enterprise software licence",
+        "unit": "seat-month",
+        "rate": 2400
+      },
+      {
+        "description": "Onboarding assistance",
+        "unit": "hour",
+        "rate": 2200
+      }
+    ],
+    "clauses": {
+      "validity": "Clause 3 Term and Validity",
+      "rates": "Clause 4 Rates and Taxes",
+      "volume_cap": "Clause 5 Volume Cap",
+      "payment_terms": "Clause 6 Payment Terms"
+    }
+  },
+  {
+    "ref": "MSA-Corelink-2025",
+    "vendor": "Corelink Networks Pvt Ltd",
+    "department": "IT",
+    "effective": "2025-11-01",
+    "expiry": "2026-10-31",
+    "cap": 12,
+    "cap_item": "WAN link 100 Mbps",
+    "cap_unit": "link-month",
+    "payment_days": 30,
+    "items": [
+      {
+        "description": "WAN link 100 Mbps",
+        "unit": "link-month",
+        "rate": 18000
+      },
+      {
+        "description": "Network engineer",
+        "unit": "hour",
+        "rate": 2500
+      }
+    ],
+    "clauses": {
+      "validity": "Clause 2 Term and Validity",
+      "rates": "Clause 3 Rates and Taxes",
+      "volume_cap": "Clause 4 Volume Cap",
+      "payment_terms": "Clause 5 Payment Terms"
+    }
+  },
+  {
+    "ref": "SVC-GreenLeaf-2026",
+    "vendor": "GreenLeaf Cleaning Services",
+    "department": "Facilities",
+    "effective": "2026-01-01",
+    "expiry": "2026-12-31",
+    "cap": 60,
+    "cap_item": "Daily cleaning visit",
+    "cap_unit": "visit",
+    "payment_days": 30,
+    "items": [
+      {
+        "description": "Daily cleaning visit",
+        "unit": "visit",
+        "rate": 4500
+      },
+      {
+        "description": "Deep cleaning session",
+        "unit": "session",
+        "rate": 21000
+      }
+    ],
+    "clauses": {
+      "validity": "Clause 3 Term and Validity",
+      "rates": "Clause 4 Rates and Taxes",
+      "volume_cap": "Clause 5 Volume Cap",
+      "payment_terms": "Clause 6 Payment Terms"
+    }
+  },
+  {
+    "ref": "SVC-SafeGuard-2026",
+    "vendor": "SafeGuard Security Pvt Ltd",
+    "department": "Facilities",
+    "effective": "2026-03-01",
+    "expiry": "2027-02-28",
+    "cap": 300,
+    "cap_item": "Security guard shift",
+    "cap_unit": "shift",
+    "payment_days": 45,
+    "items": [
+      {
+        "description": "Security guard shift",
+        "unit": "shift",
+        "rate": 1650
+      },
+      {
+        "description": "CCTV monitoring",
+        "unit": "camera-month",
+        "rate": 900
+      }
+    ],
+    "clauses": {
+      "validity": "Clause 2 Term and Validity",
+      "rates": "Clause 3 Rates and Taxes",
+      "volume_cap": "Clause 4 Volume Cap",
+      "payment_terms": "Clause 5 Payment Terms"
+    }
+  },
+  {
+    "ref": "SVC-ClearAir-2025",
+    "vendor": "ClearAir HVAC Solutions",
+    "department": "Facilities",
+    "effective": "2025-07-01",
+    "expiry": "2026-06-30",
+    "cap": 80,
+    "cap_item": "HVAC service visit",
+    "cap_unit": "unit-visit",
+    "payment_days": 30,
+    "items": [
+      {
+        "description": "HVAC service visit",
+        "unit": "unit-visit",
+        "rate": 3800
+      },
+      {
+        "description": "Filter replacement",
+        "unit": "filter",
+        "rate": 650
+      }
+    ],
+    "clauses": {
+      "validity": "Clause 3 Term and Validity",
+      "rates": "Clause 4 Rates and Taxes",
+      "volume_cap": "Clause 5 Volume Cap",
+      "payment_terms": "Clause 6 Payment Terms"
+    }
+  },
+  {
+    "ref": "SVC-Apex-2026",
+    "vendor": "Apex Logistics Pvt Ltd",
+    "department": "Operations",
+    "effective": "2026-02-01",
+    "expiry": "2027-01-31",
+    "cap": 25,
+    "cap_item": "Full truckload Chennai-Bengaluru",
+    "cap_unit": "trip",
+    "payment_days": 60,
+    "items": [
+      {
+        "description": "Full truckload Chennai-Bengaluru",
+        "unit": "trip",
+        "rate": 38000
+      },
+      {
+        "description": "Warehousing",
+        "unit": "pallet-month",
+        "rate": 420
+      }
+    ],
+    "clauses": {
+      "validity": "Clause 2 Term and Validity",
+      "rates": "Clause 3 Rates and Taxes",
+      "volume_cap": "Clause 4 Volume Cap",
+      "payment_terms": "Clause 5 Payment Terms"
+    }
+  },
+  {
+    "ref": "SUP-SteelBridge-2026",
+    "vendor": "SteelBridge Packaging Ltd",
+    "department": "Operations",
+    "effective": "2026-01-01",
+    "expiry": "2026-09-30",
+    "cap": 90,
+    "cap_item": "Corrugated cartons (batch of 1000)",
+    "cap_unit": "batch",
+    "payment_days": 30,
+    "items": [
+      {
+        "description": "Corrugated cartons (batch of 1000)",
+        "unit": "batch",
+        "rate": 14500
+      },
+      {
+        "description": "Pallet wrap",
+        "unit": "roll",
+        "rate": 380
+      }
+    ],
+    "clauses": {
+      "validity": "Clause 3 Term and Validity",
+      "rates": "Clause 4 Rates and Taxes",
+      "volume_cap": "Clause 5 Volume Cap",
+      "payment_terms": "Clause 6 Payment Terms"
+    }
+  }
+]

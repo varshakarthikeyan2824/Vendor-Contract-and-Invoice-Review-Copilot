@@ -1,0 +1,1286 @@
+[
+  {
+    "file": "INV-1001_clean.pdf",
+    "category": "clean",
+    "department": "IT",
+    "contract_ref": "MSA-Nimbus-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Nimbus Cloud Services Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "NIM/754",
+      "invoice_date": "2026-01-13",
+      "lines": [
+        {
+          "description": "Cloud hosting - standard instance",
+          "quantity": 25,
+          "unit": "instance-month",
+          "unit_rate": 12500,
+          "amount": 312500
+        }
+      ],
+      "subtotal": 312500,
+      "tax": 56250.0,
+      "total": 368750.0
+    }
+  },
+  {
+    "file": "INV-1002_clean.pdf",
+    "category": "clean",
+    "department": "IT",
+    "contract_ref": "MSA-Brightwave-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Brightwave Software Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "BRI/381",
+      "invoice_date": "2026-05-28",
+      "lines": [
+        {
+          "description": "Enterprise software licence",
+          "quantity": 37,
+          "unit": "seat-month",
+          "unit_rate": 2400,
+          "amount": 88800
+        }
+      ],
+      "subtotal": 88800,
+      "tax": 15984.0,
+      "total": 104784.0
+    }
+  },
+  {
+    "file": "INV-1003_clean.pdf",
+    "category": "clean",
+    "department": "Facilities",
+    "contract_ref": "SVC-GreenLeaf-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "GreenLeaf Cleaning Services",
+      "department": "Facilities",
+      "invoice_number": "GRE/854",
+      "invoice_date": "2026-10-07",
+      "lines": [
+        {
+          "description": "Daily cleaning visit",
+          "quantity": 7,
+          "unit": "visit",
+          "unit_rate": 4500,
+          "amount": 31500
+        }
+      ],
+      "subtotal": 31500,
+      "tax": 5670.0,
+      "total": 37170.0
+    }
+  },
+  {
+    "file": "INV-1004_clean.pdf",
+    "category": "clean",
+    "department": "Facilities",
+    "contract_ref": "SVC-SafeGuard-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "SafeGuard Security Pvt Ltd",
+      "department": "Facilities",
+      "invoice_number": "SAF/704",
+      "invoice_date": "2026-03-17",
+      "lines": [
+        {
+          "description": "Security guard shift",
+          "quantity": 9,
+          "unit": "shift",
+          "unit_rate": 1650,
+          "amount": 14850
+        },
+        {
+          "description": "CCTV monitoring",
+          "quantity": 4,
+          "unit": "camera-month",
+          "unit_rate": 900,
+          "amount": 3600
+        }
+      ],
+      "subtotal": 18450,
+      "tax": 3321.0,
+      "total": 21771.0
+    }
+  },
+  {
+    "file": "INV-1005_clean.pdf",
+    "category": "clean",
+    "department": "Operations",
+    "contract_ref": "SVC-Apex-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Apex Logistics Pvt Ltd",
+      "department": "Operations",
+      "invoice_number": "APE/323",
+      "invoice_date": "2026-10-17",
+      "lines": [
+        {
+          "description": "Full truckload Chennai-Bengaluru",
+          "quantity": 2,
+          "unit": "trip",
+          "unit_rate": 38000,
+          "amount": 76000
+        }
+      ],
+      "subtotal": 76000,
+      "tax": 13680.0,
+      "total": 89680.0
+    }
+  },
+  {
+    "file": "INV-1006_clean.pdf",
+    "category": "clean",
+    "department": "IT",
+    "contract_ref": "MSA-Nimbus-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Nimbus Cloud Services Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "NIM/674",
+      "invoice_date": "2026-10-07",
+      "lines": [
+        {
+          "description": "Cloud hosting - standard instance",
+          "quantity": 15,
+          "unit": "instance-month",
+          "unit_rate": 12500,
+          "amount": 187500
+        }
+      ],
+      "subtotal": 187500,
+      "tax": 33750.0,
+      "total": 221250.0
+    }
+  },
+  {
+    "file": "INV-1007_clean.pdf",
+    "category": "clean",
+    "department": "IT",
+    "contract_ref": "MSA-Brightwave-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Brightwave Software Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "BRI/325",
+      "invoice_date": "2026-08-29",
+      "lines": [
+        {
+          "description": "Enterprise software licence",
+          "quantity": 73,
+          "unit": "seat-month",
+          "unit_rate": 2400,
+          "amount": 175200
+        },
+        {
+          "description": "Onboarding assistance",
+          "quantity": 2,
+          "unit": "hour",
+          "unit_rate": 2200,
+          "amount": 4400
+        }
+      ],
+      "subtotal": 179600,
+      "tax": 32328.0,
+      "total": 211928.0
+    }
+  },
+  {
+    "file": "INV-1008_clean.pdf",
+    "category": "clean",
+    "department": "Facilities",
+    "contract_ref": "SVC-GreenLeaf-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "GreenLeaf Cleaning Services",
+      "department": "Facilities",
+      "invoice_number": "GRE/877",
+      "invoice_date": "2026-08-05",
+      "lines": [
+        {
+          "description": "Daily cleaning visit",
+          "quantity": 23,
+          "unit": "visit",
+          "unit_rate": 4500,
+          "amount": 103500
+        }
+      ],
+      "subtotal": 103500,
+      "tax": 18630.0,
+      "total": 122130.0
+    }
+  },
+  {
+    "file": "INV-1009_clean.pdf",
+    "category": "clean",
+    "department": "Facilities",
+    "contract_ref": "SVC-SafeGuard-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "SafeGuard Security Pvt Ltd",
+      "department": "Facilities",
+      "invoice_number": "SAF/384",
+      "invoice_date": "2026-06-19",
+      "lines": [
+        {
+          "description": "Security guard shift",
+          "quantity": 197,
+          "unit": "shift",
+          "unit_rate": 1650,
+          "amount": 325050
+        }
+      ],
+      "subtotal": 325050,
+      "tax": 58509.0,
+      "total": 383559.0
+    }
+  },
+  {
+    "file": "INV-1010_clean.pdf",
+    "category": "clean",
+    "department": "Operations",
+    "contract_ref": "SVC-Apex-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": true,
+    "expected_extraction": {
+      "vendor": "Apex Logistics Pvt Ltd",
+      "department": "Operations",
+      "invoice_number": "APE/444",
+      "invoice_date": "2026-03-20",
+      "lines": [
+        {
+          "description": "Full truckload Chennai-Bengaluru",
+          "quantity": 14,
+          "unit": "trip",
+          "unit_rate": 38000,
+          "amount": 532000
+        }
+      ],
+      "subtotal": 532000,
+      "tax": 95760.0,
+      "total": 627760.0
+    }
+  },
+  {
+    "file": "INV-1011_clean.pdf",
+    "category": "clean",
+    "department": "IT",
+    "contract_ref": "MSA-Nimbus-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Nimbus Cloud Services Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "NIM/199",
+      "invoice_date": "2026-06-26",
+      "lines": [
+        {
+          "description": "Cloud hosting - standard instance",
+          "quantity": 21,
+          "unit": "instance-month",
+          "unit_rate": 12500,
+          "amount": 262500
+        },
+        {
+          "description": "Managed backup",
+          "quantity": 10,
+          "unit": "TB-month",
+          "unit_rate": 3200,
+          "amount": 32000
+        }
+      ],
+      "subtotal": 294500,
+      "tax": 53010.0,
+      "total": 347510.0
+    }
+  },
+  {
+    "file": "INV-1012_clean.pdf",
+    "category": "clean",
+    "department": "IT",
+    "contract_ref": "MSA-Brightwave-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Brightwave Software Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "BRI/926",
+      "invoice_date": "2026-10-04",
+      "lines": [
+        {
+          "description": "Enterprise software licence",
+          "quantity": 119,
+          "unit": "seat-month",
+          "unit_rate": 2400,
+          "amount": 285600
+        }
+      ],
+      "subtotal": 285600,
+      "tax": 51408.0,
+      "total": 337008.0
+    }
+  },
+  {
+    "file": "INV-1013_clean.pdf",
+    "category": "clean",
+    "department": "Facilities",
+    "contract_ref": "SVC-GreenLeaf-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "GreenLeaf Cleaning Services",
+      "department": "Facilities",
+      "invoice_number": "GRE/649",
+      "invoice_date": "2026-07-13",
+      "lines": [
+        {
+          "description": "Daily cleaning visit",
+          "quantity": 7,
+          "unit": "visit",
+          "unit_rate": 4500,
+          "amount": 31500
+        }
+      ],
+      "subtotal": 31500,
+      "tax": 5670.0,
+      "total": 37170.0
+    }
+  },
+  {
+    "file": "INV-1014_clean.pdf",
+    "category": "clean",
+    "department": "Facilities",
+    "contract_ref": "SVC-SafeGuard-2026",
+    "expected_status": "clean",
+    "expected_findings": [],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "SafeGuard Security Pvt Ltd",
+      "department": "Facilities",
+      "invoice_number": "SAF/665",
+      "invoice_date": "2026-09-02",
+      "lines": [
+        {
+          "description": "Security guard shift",
+          "quantity": 149,
+          "unit": "shift",
+          "unit_rate": 1650,
+          "amount": 245850
+        },
+        {
+          "description": "CCTV monitoring",
+          "quantity": 8,
+          "unit": "camera-month",
+          "unit_rate": 900,
+          "amount": 7200
+        }
+      ],
+      "subtotal": 253050,
+      "tax": 45549.0,
+      "total": 298599.0
+    }
+  },
+  {
+    "file": "INV-1015_wrong_rate.pdf",
+    "category": "wrong_rate",
+    "department": "IT",
+    "contract_ref": "MSA-Brightwave-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "wrong_rate",
+        "citation": "MSA-Brightwave-2026, Clause 4 Rates and Taxes",
+        "expected_rate": 2400,
+        "actual_rate": 2520,
+        "overbilled_amount": 9120
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Brightwave Software Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "WR/146",
+      "invoice_date": "2026-10-15",
+      "lines": [
+        {
+          "description": "Enterprise software licence",
+          "quantity": 76,
+          "unit": "seat-month",
+          "unit_rate": 2520,
+          "amount": 191520
+        }
+      ],
+      "subtotal": 191520,
+      "tax": 34473.6,
+      "total": 225993.6
+    }
+  },
+  {
+    "file": "INV-1016_wrong_rate.pdf",
+    "category": "wrong_rate",
+    "department": "Facilities",
+    "contract_ref": "SVC-GreenLeaf-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "wrong_rate",
+        "citation": "SVC-GreenLeaf-2026, Clause 4 Rates and Taxes",
+        "expected_rate": 4500,
+        "actual_rate": 4725,
+        "overbilled_amount": 5850
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "GreenLeaf Cleaning Services",
+      "department": "Facilities",
+      "invoice_number": "WR/975",
+      "invoice_date": "2026-02-21",
+      "lines": [
+        {
+          "description": "Daily cleaning visit",
+          "quantity": 26,
+          "unit": "visit",
+          "unit_rate": 4725,
+          "amount": 122850
+        }
+      ],
+      "subtotal": 122850,
+      "tax": 22113.0,
+      "total": 144963.0
+    }
+  },
+  {
+    "file": "INV-1017_wrong_rate.pdf",
+    "category": "wrong_rate",
+    "department": "Facilities",
+    "contract_ref": "SVC-SafeGuard-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "wrong_rate",
+        "citation": "SVC-SafeGuard-2026, Clause 3 Rates and Taxes",
+        "expected_rate": 1650,
+        "actual_rate": 1815,
+        "overbilled_amount": 15840
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "SafeGuard Security Pvt Ltd",
+      "department": "Facilities",
+      "invoice_number": "WR/564",
+      "invoice_date": "2026-05-23",
+      "lines": [
+        {
+          "description": "Security guard shift",
+          "quantity": 96,
+          "unit": "shift",
+          "unit_rate": 1815,
+          "amount": 174240
+        },
+        {
+          "description": "CCTV monitoring",
+          "quantity": 13,
+          "unit": "camera-month",
+          "unit_rate": 900,
+          "amount": 11700
+        }
+      ],
+      "subtotal": 185940,
+      "tax": 33469.2,
+      "total": 219409.2
+    }
+  },
+  {
+    "file": "INV-1018_wrong_rate.pdf",
+    "category": "wrong_rate",
+    "department": "Operations",
+    "contract_ref": "SVC-Apex-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "wrong_rate",
+        "citation": "SVC-Apex-2026, Clause 3 Rates and Taxes",
+        "expected_rate": 38000,
+        "actual_rate": 41040,
+        "overbilled_amount": 21280
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Apex Logistics Pvt Ltd",
+      "department": "Operations",
+      "invoice_number": "WR/786",
+      "invoice_date": "2026-03-09",
+      "lines": [
+        {
+          "description": "Full truckload Chennai-Bengaluru",
+          "quantity": 7,
+          "unit": "trip",
+          "unit_rate": 41040,
+          "amount": 287280
+        },
+        {
+          "description": "Warehousing",
+          "quantity": 19,
+          "unit": "pallet-month",
+          "unit_rate": 420,
+          "amount": 7980
+        }
+      ],
+      "subtotal": 295260,
+      "tax": 53146.8,
+      "total": 348406.8
+    }
+  },
+  {
+    "file": "INV-1019_wrong_rate.pdf",
+    "category": "wrong_rate",
+    "department": "IT",
+    "contract_ref": "MSA-Nimbus-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "wrong_rate",
+        "citation": "MSA-Nimbus-2026, Clause 3 Rates and Taxes",
+        "expected_rate": 12500,
+        "actual_rate": 13500,
+        "overbilled_amount": 10000
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Nimbus Cloud Services Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "WR/267",
+      "invoice_date": "2026-07-14",
+      "lines": [
+        {
+          "description": "Cloud hosting - standard instance",
+          "quantity": 10,
+          "unit": "instance-month",
+          "unit_rate": 13500,
+          "amount": 135000
+        },
+        {
+          "description": "Managed backup",
+          "quantity": 19,
+          "unit": "TB-month",
+          "unit_rate": 3200,
+          "amount": 60800
+        }
+      ],
+      "subtotal": 195800,
+      "tax": 35244.0,
+      "total": 231044.0
+    }
+  },
+  {
+    "file": "INV-1020_wrong_rate.pdf",
+    "category": "wrong_rate",
+    "department": "IT",
+    "contract_ref": "MSA-Brightwave-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "wrong_rate",
+        "citation": "MSA-Brightwave-2026, Clause 4 Rates and Taxes",
+        "expected_rate": 2400,
+        "actual_rate": 2592,
+        "overbilled_amount": 38016
+      }
+    ],
+    "needs_controller": true,
+    "expected_extraction": {
+      "vendor": "Brightwave Software Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "WR/801",
+      "invoice_date": "2026-11-02",
+      "lines": [
+        {
+          "description": "Enterprise software licence",
+          "quantity": 198,
+          "unit": "seat-month",
+          "unit_rate": 2592,
+          "amount": 513216
+        },
+        {
+          "description": "Onboarding assistance",
+          "quantity": 3,
+          "unit": "hour",
+          "unit_rate": 2200,
+          "amount": 6600
+        }
+      ],
+      "subtotal": 519816,
+      "tax": 93566.88,
+      "total": 613382.88
+    }
+  },
+  {
+    "file": "INV-1021_over_cap.pdf",
+    "category": "over_cap",
+    "department": "Facilities",
+    "contract_ref": "SVC-GreenLeaf-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "over_cap",
+        "citation": "SVC-GreenLeaf-2026, Clause 5 Volume Cap",
+        "cap": 60,
+        "actual_quantity": 66
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "GreenLeaf Cleaning Services",
+      "department": "Facilities",
+      "invoice_number": "OC/941",
+      "invoice_date": "2026-06-11",
+      "lines": [
+        {
+          "description": "Daily cleaning visit",
+          "quantity": 66,
+          "unit": "visit",
+          "unit_rate": 4500,
+          "amount": 297000
+        }
+      ],
+      "subtotal": 297000,
+      "tax": 53460.0,
+      "total": 350460.0
+    }
+  },
+  {
+    "file": "INV-1022_over_cap.pdf",
+    "category": "over_cap",
+    "department": "Facilities",
+    "contract_ref": "SVC-SafeGuard-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "over_cap",
+        "citation": "SVC-SafeGuard-2026, Clause 4 Volume Cap",
+        "cap": 300,
+        "actual_quantity": 309
+      }
+    ],
+    "needs_controller": true,
+    "expected_extraction": {
+      "vendor": "SafeGuard Security Pvt Ltd",
+      "department": "Facilities",
+      "invoice_number": "OC/374",
+      "invoice_date": "2026-06-17",
+      "lines": [
+        {
+          "description": "Security guard shift",
+          "quantity": 309,
+          "unit": "shift",
+          "unit_rate": 1650,
+          "amount": 509850
+        }
+      ],
+      "subtotal": 509850,
+      "tax": 91773.0,
+      "total": 601623.0
+    }
+  },
+  {
+    "file": "INV-1023_over_cap.pdf",
+    "category": "over_cap",
+    "department": "Operations",
+    "contract_ref": "SVC-Apex-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "over_cap",
+        "citation": "SVC-Apex-2026, Clause 4 Volume Cap",
+        "cap": 25,
+        "actual_quantity": 37
+      }
+    ],
+    "needs_controller": true,
+    "expected_extraction": {
+      "vendor": "Apex Logistics Pvt Ltd",
+      "department": "Operations",
+      "invoice_number": "OC/997",
+      "invoice_date": "2026-05-20",
+      "lines": [
+        {
+          "description": "Full truckload Chennai-Bengaluru",
+          "quantity": 37,
+          "unit": "trip",
+          "unit_rate": 38000,
+          "amount": 1406000
+        },
+        {
+          "description": "Warehousing",
+          "quantity": 17,
+          "unit": "pallet-month",
+          "unit_rate": 420,
+          "amount": 7140
+        }
+      ],
+      "subtotal": 1413140,
+      "tax": 254365.2,
+      "total": 1667505.2
+    }
+  },
+  {
+    "file": "INV-1024_over_cap.pdf",
+    "category": "over_cap",
+    "department": "IT",
+    "contract_ref": "MSA-Nimbus-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "over_cap",
+        "citation": "MSA-Nimbus-2026, Clause 4 Volume Cap",
+        "cap": 40,
+        "actual_quantity": 49
+      }
+    ],
+    "needs_controller": true,
+    "expected_extraction": {
+      "vendor": "Nimbus Cloud Services Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "OC/758",
+      "invoice_date": "2026-03-15",
+      "lines": [
+        {
+          "description": "Cloud hosting - standard instance",
+          "quantity": 49,
+          "unit": "instance-month",
+          "unit_rate": 12500,
+          "amount": 612500
+        },
+        {
+          "description": "Managed backup",
+          "quantity": 10,
+          "unit": "TB-month",
+          "unit_rate": 3200,
+          "amount": 32000
+        }
+      ],
+      "subtotal": 644500,
+      "tax": 116010.0,
+      "total": 760510.0
+    }
+  },
+  {
+    "file": "INV-1025_expired.pdf",
+    "category": "expired",
+    "department": "IT",
+    "contract_ref": "MSA-Corelink-2025",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "expired",
+        "citation": "MSA-Corelink-2025, Clause 2 Term and Validity",
+        "contract_expiry": "2026-10-31"
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Corelink Networks Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "EX/352",
+      "invoice_date": "2026-11-12",
+      "lines": [
+        {
+          "description": "WAN link 100 Mbps",
+          "quantity": 4,
+          "unit": "link-month",
+          "unit_rate": 18000,
+          "amount": 72000
+        },
+        {
+          "description": "Network engineer",
+          "quantity": 5,
+          "unit": "hour",
+          "unit_rate": 2500,
+          "amount": 12500
+        }
+      ],
+      "subtotal": 84500,
+      "tax": 15210.0,
+      "total": 99710.0
+    }
+  },
+  {
+    "file": "INV-1026_expired.pdf",
+    "category": "expired",
+    "department": "Facilities",
+    "contract_ref": "SVC-ClearAir-2025",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "expired",
+        "citation": "SVC-ClearAir-2025, Clause 3 Term and Validity",
+        "contract_expiry": "2026-06-30"
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "ClearAir HVAC Solutions",
+      "department": "Facilities",
+      "invoice_number": "EX/651",
+      "invoice_date": "2026-11-20",
+      "lines": [
+        {
+          "description": "HVAC service visit",
+          "quantity": 10,
+          "unit": "unit-visit",
+          "unit_rate": 3800,
+          "amount": 38000
+        },
+        {
+          "description": "Filter replacement",
+          "quantity": 5,
+          "unit": "filter",
+          "unit_rate": 650,
+          "amount": 3250
+        }
+      ],
+      "subtotal": 41250,
+      "tax": 7425.0,
+      "total": 48675.0
+    }
+  },
+  {
+    "file": "INV-1027_expired.pdf",
+    "category": "expired",
+    "department": "Operations",
+    "contract_ref": "SUP-SteelBridge-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "expired",
+        "citation": "SUP-SteelBridge-2026, Clause 3 Term and Validity",
+        "contract_expiry": "2026-09-30"
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "SteelBridge Packaging Ltd",
+      "department": "Operations",
+      "invoice_number": "EX/864",
+      "invoice_date": "2026-10-10",
+      "lines": [
+        {
+          "description": "Corrugated cartons (batch of 1000)",
+          "quantity": 6,
+          "unit": "batch",
+          "unit_rate": 14500,
+          "amount": 87000
+        },
+        {
+          "description": "Pallet wrap",
+          "quantity": 5,
+          "unit": "roll",
+          "unit_rate": 380,
+          "amount": 1900
+        }
+      ],
+      "subtotal": 88900,
+      "tax": 16002.0,
+      "total": 104902.0
+    }
+  },
+  {
+    "file": "INV-1028_expired.pdf",
+    "category": "expired",
+    "department": "Operations",
+    "contract_ref": "SUP-SteelBridge-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "expired",
+        "citation": "SUP-SteelBridge-2026, Clause 3 Term and Validity",
+        "contract_expiry": "2026-09-30"
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "SteelBridge Packaging Ltd",
+      "department": "Operations",
+      "invoice_number": "EX/697",
+      "invoice_date": "2026-10-10",
+      "lines": [
+        {
+          "description": "Corrugated cartons (batch of 1000)",
+          "quantity": 8,
+          "unit": "batch",
+          "unit_rate": 14500,
+          "amount": 116000
+        },
+        {
+          "description": "Pallet wrap",
+          "quantity": 5,
+          "unit": "roll",
+          "unit_rate": 380,
+          "amount": 1900
+        }
+      ],
+      "subtotal": 117900,
+      "tax": 21222.0,
+      "total": 139122.0
+    }
+  },
+  {
+    "file": "INV-1029_arithmetic.pdf",
+    "category": "arithmetic",
+    "department": "Facilities",
+    "contract_ref": "SVC-SafeGuard-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "arithmetic",
+        "citation": "SVC-SafeGuard-2026, Clause 3 Rates and Taxes"
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "SafeGuard Security Pvt Ltd",
+      "department": "Facilities",
+      "invoice_number": "AR/508",
+      "invoice_date": "2026-06-21",
+      "lines": [
+        {
+          "description": "Security guard shift",
+          "quantity": 37,
+          "unit": "shift",
+          "unit_rate": 1650,
+          "amount": 61050
+        },
+        {
+          "description": "CCTV monitoring",
+          "quantity": 18,
+          "unit": "camera-month",
+          "unit_rate": 900,
+          "amount": 16200
+        }
+      ],
+      "subtotal": 77250,
+      "tax": 13905.0,
+      "total": 98505.0
+    }
+  },
+  {
+    "file": "INV-1030_arithmetic.pdf",
+    "category": "arithmetic",
+    "department": "Operations",
+    "contract_ref": "SVC-Apex-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "arithmetic",
+        "citation": "SVC-Apex-2026, Clause 3 Rates and Taxes"
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Apex Logistics Pvt Ltd",
+      "department": "Operations",
+      "invoice_number": "AR/193",
+      "invoice_date": "2026-03-29",
+      "lines": [
+        {
+          "description": "Full truckload Chennai-Bengaluru",
+          "quantity": 6,
+          "unit": "trip",
+          "unit_rate": 38000,
+          "amount": 228000
+        }
+      ],
+      "subtotal": 228000,
+      "tax": 41040.0,
+      "total": 281040.0
+    }
+  },
+  {
+    "file": "INV-1031_arithmetic.pdf",
+    "category": "arithmetic",
+    "department": "IT",
+    "contract_ref": "MSA-Nimbus-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "arithmetic",
+        "citation": "MSA-Nimbus-2026, Clause 3 Rates and Taxes"
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Nimbus Cloud Services Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "AR/263",
+      "invoice_date": "2026-08-05",
+      "lines": [
+        {
+          "description": "Cloud hosting - standard instance",
+          "quantity": 21,
+          "unit": "instance-month",
+          "unit_rate": 12500,
+          "amount": 268500
+        },
+        {
+          "description": "Managed backup",
+          "quantity": 4,
+          "unit": "TB-month",
+          "unit_rate": 3200,
+          "amount": 12800
+        },
+        {
+          "description": "Premium support",
+          "quantity": 14,
+          "unit": "hour",
+          "unit_rate": 1800,
+          "amount": 25200
+        }
+      ],
+      "subtotal": 306500,
+      "tax": 55170.0,
+      "total": 361670.0
+    }
+  },
+  {
+    "file": "INV-1032_arithmetic.pdf",
+    "category": "arithmetic",
+    "department": "IT",
+    "contract_ref": "MSA-Brightwave-2026",
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "arithmetic",
+        "citation": "MSA-Brightwave-2026, Clause 4 Rates and Taxes"
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Brightwave Software Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "AR/490",
+      "invoice_date": "2026-08-14",
+      "lines": [
+        {
+          "description": "Enterprise software licence",
+          "quantity": 66,
+          "unit": "seat-month",
+          "unit_rate": 2400,
+          "amount": 164400
+        },
+        {
+          "description": "Onboarding assistance",
+          "quantity": 19,
+          "unit": "hour",
+          "unit_rate": 2200,
+          "amount": 41800
+        }
+      ],
+      "subtotal": 206200,
+      "tax": 37116.0,
+      "total": 243316.0
+    }
+  },
+  {
+    "file": "INV-1033_unknown_vendor.pdf",
+    "category": "unknown_vendor",
+    "department": "Facilities",
+    "contract_ref": null,
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "unknown_vendor",
+        "citation": null
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Zenith Office Supplies",
+      "department": "Facilities",
+      "invoice_number": "UV/838",
+      "invoice_date": "2026-11-27",
+      "lines": [
+        {
+          "description": "Printer paper A4 (carton)",
+          "quantity": 5,
+          "unit": "carton",
+          "unit_rate": 2100,
+          "amount": 10500
+        }
+      ],
+      "subtotal": 10500,
+      "tax": 1890.0,
+      "total": 12390.0
+    }
+  },
+  {
+    "file": "INV-1034_unknown_vendor.pdf",
+    "category": "unknown_vendor",
+    "department": "Operations",
+    "contract_ref": null,
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "unknown_vendor",
+        "citation": null
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Orbit Staffing Services",
+      "department": "Operations",
+      "invoice_number": "UV/649",
+      "invoice_date": "2026-11-27",
+      "lines": [
+        {
+          "description": "Temporary staff",
+          "quantity": 8,
+          "unit": "day",
+          "unit_rate": 1400,
+          "amount": 11200
+        }
+      ],
+      "subtotal": 11200,
+      "tax": 2016.0,
+      "total": 13216.0
+    }
+  },
+  {
+    "file": "INV-1035_unknown_vendor.pdf",
+    "category": "unknown_vendor",
+    "department": "IT",
+    "contract_ref": null,
+    "expected_status": "flagged",
+    "expected_findings": [
+      {
+        "type": "unknown_vendor",
+        "citation": null
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Pinnacle Print House",
+      "department": "IT",
+      "invoice_number": "UV/887",
+      "invoice_date": "2026-10-05",
+      "lines": [
+        {
+          "description": "Printed manuals",
+          "quantity": 29,
+          "unit": "copy",
+          "unit_rate": 260,
+          "amount": 7540
+        }
+      ],
+      "subtotal": 7540,
+      "tax": 1357.2,
+      "total": 8897.2
+    }
+  },
+  {
+    "file": "INV-1036_blurry.png",
+    "category": "blurry",
+    "department": "IT",
+    "contract_ref": "MSA-Nimbus-2026",
+    "expected_status": "needs_human_review",
+    "expected_findings": [
+      {
+        "type": "low_confidence",
+        "citation": null
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Nimbus Cloud Services Pvt Ltd",
+      "department": "IT",
+      "invoice_number": "LQ/101",
+      "invoice_date": "2026-06-24",
+      "lines": [
+        {
+          "description": "Cloud hosting - standard instance",
+          "quantity": 5,
+          "unit": "instance-month",
+          "unit_rate": 12500,
+          "amount": 62500
+        },
+        {
+          "description": "Managed backup",
+          "quantity": 11,
+          "unit": "TB-month",
+          "unit_rate": 3200,
+          "amount": 35200
+        },
+        {
+          "description": "Premium support",
+          "quantity": 15,
+          "unit": "hour",
+          "unit_rate": 1800,
+          "amount": 27000
+        }
+      ],
+      "subtotal": 124700,
+      "tax": 22446.0,
+      "total": 147146.0
+    }
+  },
+  {
+    "file": "INV-1037_incomplete.pdf",
+    "category": "incomplete",
+    "department": "Operations",
+    "contract_ref": "SVC-Apex-2026",
+    "expected_status": "needs_human_review",
+    "expected_findings": [
+      {
+        "type": "low_confidence",
+        "citation": null
+      }
+    ],
+    "needs_controller": false,
+    "expected_extraction": {
+      "vendor": "Apex Logistics Pvt Ltd",
+      "department": "Operations",
+      "invoice_number": "LQ/102",
+      "invoice_date": "2026-09-21",
+      "lines": [
+        {
+          "description": "Full truckload Chennai-Bengaluru",
+          "quantity": 2,
+          "unit": "trip",
+          "unit_rate": 38000,
+          "amount": 76000
+        }
+      ],
+      "subtotal": 76000,
+      "tax": 13680.0,
+      "total": 89680.0
+    }
+  }
+]
