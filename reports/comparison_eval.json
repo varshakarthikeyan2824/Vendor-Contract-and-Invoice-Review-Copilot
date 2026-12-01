@@ -1,0 +1,20 @@
+{
+  "invoices_scored": 37,
+  "not_in_database": [],
+  "status_correct": "37/37",
+  "findings_exact": "37/37",
+  "citations_correct": "18/18",
+  "false_alarms_on_clean_invoices": [],
+  "missed_errors": [],
+  "by_category": {
+    "arithmetic": "4/4",
+    "blurry": "1/1",
+    "clean": "14/14",
+    "expired": "4/4",
+    "incomplete": "1/1",
+    "over_cap": "4/4",
+    "unknown_vendor": "3/3",
+    "wrong_rate": "6/6"
+  },
+  "problems": []
+}

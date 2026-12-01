@@ -21,8 +21,8 @@ ruff check . && pytest
 - [x] Step 1: scaffold, schema, compose
 - [x] Step 2: synthetic contracts, invoices, golden set (`python scripts/generate_data.py`)
 - [x] Step 3: contract ingestion (chunk + embed + pgvector)
-- [ ] Step 4: invoice extraction
-- [ ] Step 5: comparison tool + agent
+- [x] Step 4: invoice extraction
+- [x] Step 5: comparison tool + agent
 - [ ] Step 6: permissions, approvals, audit
 - [ ] Step 7: n8n workflow, review screen
 - [ ] Step 8: tests, golden eval, deck

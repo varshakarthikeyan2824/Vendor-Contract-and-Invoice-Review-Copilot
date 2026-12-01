@@ -23,12 +23,23 @@ def fake_embed():
     return _fake_embed
 
 
+# Tests start from empty tables so they never depend on (or disturb) your real data.
+# The users table is kept: it holds the seeded reviewers and controller.
+EMPTY_TABLES = "TRUNCATE audit_log, approvals, findings, invoices, contract_chunks, contracts"
+
+
+def _refuse_commit():
+    raise AssertionError("Tests must never commit: they empty the tables inside a transaction")
+
+
 @pytest.fixture
 def conn():
     try:
         c = psycopg.connect(settings.database_url, row_factory=dict_row, connect_timeout=3)
     except psycopg.OperationalError as exc:
         pytest.skip(f"Postgres not reachable: {exc}")
+    c.commit = _refuse_commit  # safety: the emptying below must always be rolled back
+    c.execute(EMPTY_TABLES)
     yield c
-    c.rollback()
+    c.rollback()  # undoes the emptying, so your real data is untouched
     c.close()
