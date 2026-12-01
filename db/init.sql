@@ -53,6 +53,8 @@ CREATE TABLE invoices (
   source_file    TEXT,
   created_at     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- one row per invoice file, so re-processing updates instead of duplicating
+CREATE UNIQUE INDEX invoices_source_file_key ON invoices (source_file);
 
 CREATE TABLE findings (
   id            SERIAL PRIMARY KEY,

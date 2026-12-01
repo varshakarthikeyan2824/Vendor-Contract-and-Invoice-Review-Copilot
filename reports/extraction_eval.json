@@ -1,0 +1,24 @@
+{
+  "invoices_total": 37,
+  "invoices_processed": 37,
+  "errors": [],
+  "scored_for_fields": 35,
+  "field_accuracy": {
+    "vendor": 1.0,
+    "invoice_number": 1.0,
+    "invoice_date": 1.0,
+    "department": 1.0,
+    "subtotal": 1.0,
+    "tax": 1.0,
+    "total": 1.0,
+    "lines": 1.0
+  },
+  "fully_correct": "35/35",
+  "routing_correct": "37/37",
+  "missed_reviews": [],
+  "false_alarms": [],
+  "attempts": {
+    "1": 37
+  },
+  "failures": []
+}

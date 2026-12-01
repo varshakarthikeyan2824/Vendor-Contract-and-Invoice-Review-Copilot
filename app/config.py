@@ -7,11 +7,12 @@ class Settings(BaseSettings):
     database_url: str = "postgresql://copilot:copilot_pass@localhost:5432/invoices"
     groq_api_key: str = ""
     llm_base_url: str = "https://api.groq.com/openai/v1"
-    llm_model: str = "llama-3.3-70b-versatile"
-    vision_model: str = "meta-llama/llama-4-scout-17b-16e-instruct"
+    llm_model: str = "openai/gpt-oss-120b"
+    vision_model: str = "qwen/qwen3.8-27b"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_cache_dir: str = ".cache/fastembed"
     contracts_dir: str = "data/contracts"
+    min_confidence: float = 0.8
     controller_threshold: float = 500000
     n8n_webhook_url: str = ""
 
