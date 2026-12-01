@@ -21,6 +21,7 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      EMBEDDING_CACHE_DIR: /srv/.cache/fastembed
     ports:
       - "8000:8000"
     depends_on:
@@ -29,6 +30,7 @@ services:
     volumes:
       - ./app:/srv/app
       - ./data:/srv/data
+      - modelcache:/srv/.cache
 
   n8n:
     image: n8nio/n8n:latest
@@ -44,3 +46,4 @@ services:
 volumes:
   pgdata:
   n8ndata:
+  modelcache:

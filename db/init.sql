@@ -20,7 +20,8 @@ CREATE TABLE contracts (
   department    department NOT NULL,
   effective_date DATE NOT NULL,
   expiry_date   DATE NOT NULL,
-  source_file   TEXT
+  source_file   TEXT,
+  terms         JSONB
 );
 
 -- Access metadata lives ON the chunk so filtering happens inside the retrieval query.

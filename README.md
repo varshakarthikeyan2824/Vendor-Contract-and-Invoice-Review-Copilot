@@ -5,7 +5,7 @@ flags mismatches with the clause that proves it, and leaves approve/reject to a 
 
 ## Quick start
 ```bash
-cp .env.example .env        # fill in ANTHROPIC_API_KEY and passwords
+cp .env.example .env        # fill in GROQ_API_KEY and passwords
 docker compose up --build
 curl localhost:8000/health  # {"status":"ok"}
 ```
@@ -20,7 +20,7 @@ ruff check . && pytest
 ## Status
 - [x] Step 1: scaffold, schema, compose
 - [x] Step 2: synthetic contracts, invoices, golden set (`python scripts/generate_data.py`)
-- [ ] Step 3: contract ingestion (chunk + embed + pgvector)
+- [x] Step 3: contract ingestion (chunk + embed + pgvector)
 - [ ] Step 4: invoice extraction
 - [ ] Step 5: comparison tool + agent
 - [ ] Step 6: permissions, approvals, audit
