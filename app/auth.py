@@ -10,15 +10,16 @@ class User:
     name: str
     role: str  # 'reviewer' or 'controller'
     department: str | None  # controllers have no single department
+    id: int | None = None
 
 
 def get_user(conn: Connection, name: str) -> User:
     row = conn.execute(
-        "SELECT name, role, department FROM users WHERE name = %s", (name,)
+        "SELECT id, name, role, department FROM users WHERE name = %s", (name,)
     ).fetchone()
     if row is None:
         raise PermissionError(f"Unknown user: {name}")
-    return User(name=row["name"], role=row["role"], department=row["department"])
+    return User(name=row["name"], role=row["role"], department=row["department"], id=row["id"])
 
 
 def visible_department(user: User) -> str | None:

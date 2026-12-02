@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     embedding_cache_dir: str = ".cache/fastembed"
     contracts_dir: str = "data/contracts"
     min_confidence: float = 0.8
+    upload_dir: str = "data/uploads"
     controller_threshold: float = 500000
     n8n_webhook_url: str = ""
 

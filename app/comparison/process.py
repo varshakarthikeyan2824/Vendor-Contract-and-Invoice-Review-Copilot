@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from psycopg import Connection
 from psycopg.types.json import Jsonb
 
+from app.approvals.service import clear_approvals, open_approvals
 from app.auth import User, visible_department
 from app.comparison.contracts import find_contract
 from app.comparison.engine import (
@@ -27,7 +28,8 @@ class ProcessResult:
 
 def process_invoice(conn: Connection, user: User, invoice_id: int) -> ProcessResult:
     row = conn.execute(
-        "SELECT id, status, department, extraction FROM invoices WHERE id = %s", (invoice_id,)
+        "SELECT id, status, department, total, extraction FROM invoices WHERE id = %s",
+        (invoice_id,),
     ).fetchone()
     if row is None:
         raise LookupError(f"Invoice {invoice_id} not found")
@@ -62,6 +64,11 @@ def process_invoice(conn: Connection, user: User, invoice_id: int) -> ProcessRes
             (invoice_id, f.type, f.explanation, f.expected, f.actual, f.chunk_id, f.citation),
         )
     conn.execute("UPDATE invoices SET status = %s WHERE id = %s", (status, invoice_id))
+    if status == "clean":
+        clear_approvals(conn, invoice_id)
+    else:  # flagged or needs_human_review: a person must decide
+        total = float(row["total"]) if row["total"] is not None else None
+        open_approvals(conn, invoice_id, total, status)
     conn.execute(
         "INSERT INTO audit_log (actor, action, invoice_id, detail) VALUES (%s, %s, %s, %s)",
         (

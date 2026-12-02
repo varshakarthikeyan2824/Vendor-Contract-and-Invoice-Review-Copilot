@@ -6,7 +6,12 @@ from psycopg.types.json import Jsonb
 from app.extraction.extractor import ExtractionResult
 
 
-def save_extraction(conn: Connection, result: ExtractionResult, source_file: str) -> int:
+def save_extraction(
+    conn: Connection,
+    result: ExtractionResult,
+    source_file: str,
+    department: str | None = None,
+) -> int:
     """Insert or update the invoice for this file. Returns the invoice id.
 
     Re-processing a file refreshes it, but never overwrites an invoice that has already
@@ -38,7 +43,7 @@ def save_extraction(conn: Connection, result: ExtractionResult, source_file: str
         (
             ex.invoice_number if ex else None,
             ex.vendor if ex else None,
-            ex.department if ex else None,
+            department or (ex.department if ex else None),
             ex.invoice_date if ex else None,
             ex.total if ex else None,
             status,
