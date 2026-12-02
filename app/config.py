@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql://copilot:copilot_pass@localhost:5432/invoices"
     groq_api_key: str = ""
     llm_base_url: str = "https://api.groq.com/openai/v1"
-    llm_model: str = "openai/gpt-oss-120b"
+    llm_model: str = "qwen/qwen3.8-27b"
     vision_model: str = "qwen/qwen3.8-27b"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_cache_dir: str = ".cache/fastembed"

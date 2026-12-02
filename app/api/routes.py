@@ -129,7 +129,12 @@ def upload_invoice(
         result = extract_invoice(path, chat)
     except APIError as exc:
         path.unlink(missing_ok=True)
-        log.error("extraction_service_failed", error=str(exc)[:200])
+        log.error(
+            "extraction_service_failed",
+            error_type=type(exc).__name__,
+            http_status=getattr(exc, "status_code", None),
+            error=str(exc)[:300],
+        )
         raise HTTPException(status_code=502, detail="Extraction service is unavailable") from exc
     except Exception as exc:  # noqa: BLE001  unreadable or corrupt file
         path.unlink(missing_ok=True)
@@ -158,6 +163,9 @@ def upload_invoice(
 @router.get("/invoices", tags=["invoices"])
 def list_invoices(
     status: Status | None = None,
+    invoice_number: str | None = Query(
+        default=None, max_length=100, description="Find by the number printed on the invoice"
+    ),
     limit: int = Query(default=50, ge=1, le=200),
     user: User = Depends(current_user),
     conn: Connection = Depends(get_db),
@@ -177,6 +185,9 @@ def list_invoices(
     if status is not None:
         sql += " AND i.status = %s"
         params.append(status)
+    if invoice_number is not None:
+        sql += " AND lower(i.invoice_number) = lower(%s)"
+        params.append(invoice_number.strip())
     sql += " ORDER BY i.id DESC LIMIT %s"
     params.append(limit)
     rows = conn.execute(sql, params).fetchall()

@@ -23,7 +23,7 @@ ruff check . && pytest
 - [x] Step 3: contract ingestion (chunk + embed + pgvector)
 - [x] Step 4: invoice extraction
 - [x] Step 5: comparison tool + agent
-- [ ] Step 6: permissions, approvals, audit
+- [x] Step 6: permissions, approvals, audit
 - [ ] Step 7: n8n workflow, review screen
 - [ ] Step 8: tests, golden eval, deck
 

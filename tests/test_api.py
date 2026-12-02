@@ -2,12 +2,15 @@
 
 import json
 from pathlib import Path
+from urllib.parse import quote
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
+from openai import APIConnectionError
 
 from app.api import routes
-from app.api.deps import get_db
+from app.api.deps import get_chat, get_db
 from app.config import settings
 from app.main import app
 from tests.test_approvals import BIG_IT, REVIEWER_OF, SMALL_IT
@@ -270,3 +273,35 @@ def test_the_whole_golden_set_through_the_api_and_nothing_is_approved_without_a_
     assert statuses <= {"clean", "flagged", "needs_human_review"}
     actions = {a["action"] for a in api.get("/audit?limit=500", "controller").json()}
     assert not actions & {"invoice_approved", "invoice_rejected", "stage_approved"}
+
+def test_an_invoice_can_be_found_by_the_number_printed_on_it(api):
+    g = first("clean", "IT")
+    api.upload("it_reviewer", g)
+    api.upload("it_reviewer", SMALL_IT)
+    number = g["expected_extraction"]["invoice_number"]  # e.g. "NIM/754": needs URL-encoding
+    url = f"/invoices?invoice_number={quote(number, safe='')}"
+    (hit,) = api.get(url, "it_reviewer").json()
+    assert hit["invoice_number"] == number and isinstance(hit["id"], int)
+    lower = f"/invoices?invoice_number={quote(number.lower(), safe='')}"
+    assert len(api.get(lower, "it_reviewer").json()) == 1  # case does not matter
+    assert api.get("/invoices?invoice_number=NO-SUCH-NUMBER", "it_reviewer").json() == []
+
+
+def test_searching_by_number_never_reveals_another_departments_invoice(api):
+    g = first("clean", "Facilities")
+    api.upload("controller", g)
+    url = f"/invoices?invoice_number={quote(g['expected_extraction']['invoice_number'], safe='')}"
+    assert api.get(url, "it_reviewer").json() == []
+    assert len(api.get(url, "controller").json()) == 1
+
+
+def test_a_failing_extraction_service_gives_a_502_and_leaves_nothing_behind(api, tmp_path):
+    class Down:
+        def complete(self, messages, *, vision=False):
+            raise APIConnectionError(request=httpx.Request("POST", "https://api.groq.com"))
+
+    app.dependency_overrides[get_chat] = lambda: Down()
+    r = api.upload("it_reviewer", first("clean", "IT"))
+    assert r.status_code == 502 and "unavailable" in r.json()["detail"]
+    assert api.get("/invoices", "it_reviewer").json() == []  # nothing saved
+    assert list((tmp_path / "uploads").glob("*")) == []  # and the file was removed
