@@ -1,0 +1,25 @@
+{
+  "threshold_used": 0.55,
+  "answerable": {
+    "n": 16,
+    "right_clause_ranked_first": "16/16",
+    "right_clause_in_top_3": "16/16",
+    "scored_above_threshold": "16/16",
+    "lowest_top_score": 0.615
+  },
+  "unanswerable": {
+    "n": 6,
+    "correctly_not_found": "5/6",
+    "highest_top_score": 0.662
+  },
+  "scores_separate_cleanly": false,
+  "suggested_threshold": null,
+  "wrong_or_missed": [],
+  "unanswerable_but_would_answer": [
+    {
+      "question": "Who is the chief executive officer of Nimbus Cloud Services?",
+      "score": 0.662,
+      "would_cite": "MSA-Nimbus-2026, Clause 4 Volume Cap"
+    }
+  ]
+}

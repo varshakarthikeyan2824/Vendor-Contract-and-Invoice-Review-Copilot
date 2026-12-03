@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     contracts_dir: str = "data/contracts"
     min_confidence: float = 0.8
     upload_dir: str = "data/uploads"
+    agent_model: str = "openai/gpt-oss-120b"
+    min_relevance: float = 0.55
     controller_threshold: float = 500000
     n8n_webhook_url: str = ""
 

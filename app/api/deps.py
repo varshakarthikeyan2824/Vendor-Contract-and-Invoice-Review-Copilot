@@ -41,3 +41,11 @@ def current_user(
         return get_user(conn, x_user)
     except PermissionError as exc:
         raise HTTPException(status_code=401, detail="Unknown user") from exc
+
+def get_agent_llm():
+    from app.agent.llm import GroqAgentLLM
+
+    try:
+        return GroqAgentLLM()
+    except RuntimeError as exc:  # no API key configured
+        raise HTTPException(status_code=503, detail="The assistant is not configured") from exc

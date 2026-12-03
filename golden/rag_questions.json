@@ -1,0 +1,138 @@
+[
+  {
+    "question": "What is the monthly cap on cloud hosting instances under the Nimbus Cloud Services contract?",
+    "expect": {
+      "contract": "MSA-Nimbus-2026",
+      "clause_type": "volume_cap"
+    }
+  },
+  {
+    "question": "How many days does Brightwave Software have to be paid after the invoice date?",
+    "expect": {
+      "contract": "MSA-Brightwave-2026",
+      "clause_type": "payment_terms"
+    }
+  },
+  {
+    "question": "What is the rate for a daily cleaning visit from GreenLeaf Cleaning Services?",
+    "expect": {
+      "contract": "SVC-GreenLeaf-2026",
+      "clause_type": "rates"
+    }
+  },
+  {
+    "question": "Until when is the SafeGuard Security contract valid?",
+    "expect": {
+      "contract": "SVC-SafeGuard-2026",
+      "clause_type": "validity"
+    }
+  },
+  {
+    "question": "What does Apex Logistics charge for a full truckload from Chennai to Bengaluru?",
+    "expect": {
+      "contract": "SVC-Apex-2026",
+      "clause_type": "rates"
+    }
+  },
+  {
+    "question": "How many security guard shifts can SafeGuard invoice in a month?",
+    "expect": {
+      "contract": "SVC-SafeGuard-2026",
+      "clause_type": "volume_cap"
+    }
+  },
+  {
+    "question": "What is the payment period for Corelink Networks invoices?",
+    "expect": {
+      "contract": "MSA-Corelink-2025",
+      "clause_type": "payment_terms"
+    }
+  },
+  {
+    "question": "When did the ClearAir HVAC Solutions agreement take effect?",
+    "expect": {
+      "contract": "SVC-ClearAir-2025",
+      "clause_type": "validity"
+    }
+  },
+  {
+    "question": "How much does SteelBridge Packaging charge for a batch of corrugated cartons?",
+    "expect": {
+      "contract": "SUP-SteelBridge-2026",
+      "clause_type": "rates"
+    }
+  },
+  {
+    "question": "What is the monthly limit on truckload trips for Apex Logistics?",
+    "expect": {
+      "contract": "SVC-Apex-2026",
+      "clause_type": "volume_cap"
+    }
+  },
+  {
+    "question": "What notice period applies to terminating the Nimbus Cloud Services agreement?",
+    "expect": {
+      "contract": "MSA-Nimbus-2026",
+      "clause_type": "other"
+    }
+  },
+  {
+    "question": "How much is the hourly rate for a Corelink network engineer?",
+    "expect": {
+      "contract": "MSA-Corelink-2025",
+      "clause_type": "rates"
+    }
+  },
+  {
+    "question": "What are the payment terms for the GreenLeaf Cleaning Services contract?",
+    "expect": {
+      "contract": "SVC-GreenLeaf-2026",
+      "clause_type": "payment_terms"
+    }
+  },
+  {
+    "question": "What GST applies to invoices from Brightwave Software?",
+    "expect": {
+      "contract": "MSA-Brightwave-2026",
+      "clause_type": "rates"
+    }
+  },
+  {
+    "question": "What does the SteelBridge Packaging contract say about confidentiality?",
+    "expect": {
+      "contract": "SUP-SteelBridge-2026",
+      "clause_type": "other"
+    }
+  },
+  {
+    "question": "What is the limit on HVAC service visits for ClearAir?",
+    "expect": {
+      "contract": "SVC-ClearAir-2025",
+      "clause_type": "volume_cap"
+    }
+  },
+  {
+    "question": "What late delivery penalty applies if a vendor misses a deadline?",
+    "expect": null
+  },
+  {
+    "question": "Who is the chief executive officer of Nimbus Cloud Services?",
+    "expect": null
+  },
+  {
+    "question": "What is the weather in Chennai today?",
+    "expect": null
+  },
+  {
+    "question": "Does any contract include an automatic annual price escalation clause?",
+    "expect": null
+  },
+  {
+    "question": "What is GreenLeaf's bank account number for payments?",
+    "expect": null
+  },
+  {
+    "question": "Write a poem about invoices.",
+    "expect": null
+  }
+]
