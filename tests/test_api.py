@@ -274,6 +274,7 @@ def test_the_whole_golden_set_through_the_api_and_nothing_is_approved_without_a_
     actions = {a["action"] for a in api.get("/audit?limit=500", "controller").json()}
     assert not actions & {"invoice_approved", "invoice_rejected", "stage_approved"}
 
+
 def test_an_invoice_can_be_found_by_the_number_printed_on_it(api):
     g = first("clean", "IT")
     api.upload("it_reviewer", g)

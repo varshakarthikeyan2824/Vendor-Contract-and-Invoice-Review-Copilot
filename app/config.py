@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     min_relevance: float = 0.55
     controller_threshold: float = 500000
     n8n_webhook_url: str = ""
+    n8n_webhook_secret: str = ""
 
 
 settings = Settings()

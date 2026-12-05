@@ -10,18 +10,19 @@ from typing import Literal
 from uuid import uuid4
 
 import structlog
-from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, UploadFile
 from openai import APIError
 from psycopg import Connection
 from pydantic import BaseModel, Field
 
-from app.api.deps import current_user, get_chat, get_db
+from app.api.deps import current_user, current_user_function, get_chat, get_db
 from app.approvals.service import StateError, decide
 from app.auth import User, visible_department
 from app.comparison.process import process_invoice
 from app.config import settings
 from app.extraction.extractor import extract_invoice
 from app.extraction.store import save_extraction
+from app.integrations.n8n import notify_n8n
 
 log = structlog.get_logger()
 router = APIRouter()
@@ -105,8 +106,9 @@ def _load_invoice_for(conn: Connection, user: User, invoice_id: int) -> dict:
 @router.post("/invoices", status_code=201, tags=["invoices"])
 def upload_invoice(
     file: UploadFile,
-    user: User = Depends(current_user),
-    conn: Connection = Depends(get_db),
+    background_tasks: BackgroundTasks,
+    user: User = Depends(current_user_function),
+    conn: Connection = Depends(get_db, scope="function"),
     chat=Depends(get_chat),
 ) -> dict:
     """Upload an invoice (PDF, PNG or JPG): extract it, check it against its contract."""
@@ -157,7 +159,25 @@ def upload_invoice(
         findings=[f.type for f in outcome.findings],
         confidence=result.confidence,
     )
-    return invoice_detail(conn, invoice_id)
+
+    response = invoice_detail(conn, invoice_id)
+
+    if outcome.status in {"flagged", "needs_human_review"}:
+        background_tasks.add_task(
+            notify_n8n,
+            "invoice_flagged" if outcome.status == "flagged" else "invoice_needs_human_review",
+            {
+                "invoice_id": invoice_id,
+                "invoice_number": response["invoice_number"],
+                "vendor": response["vendor"],
+                "department": response["department"],
+                "total": response["total"],
+                "status": response["status"],
+                "awaiting": response["awaiting"],
+            },
+        )
+
+    return response
 
 
 @router.get("/invoices", tags=["invoices"])
@@ -206,8 +226,9 @@ def get_invoice(
 def decide_invoice(
     invoice_id: int,
     body: DecisionRequest,
-    user: User = Depends(current_user),
-    conn: Connection = Depends(get_db),
+    background_tasks: BackgroundTasks,
+    user: User = Depends(current_user_function),
+    conn: Connection = Depends(get_db, scope="function"),
 ) -> dict:
     """Approve or reject a flagged invoice. A comment is required. Recorded in the audit log."""
     try:
@@ -234,7 +255,24 @@ def decide_invoice(
         stage=result.stage_role,
         status=result.status,
     )
-    return {"result": result.__dict__, "invoice": invoice_detail(conn, invoice_id)}
+    response = invoice_detail(conn, invoice_id)
+
+    background_tasks.add_task(
+        notify_n8n,
+        "approval_decided",
+        {
+            "invoice_id": invoice_id,
+            "invoice_number": response["invoice_number"],
+            "vendor": response["vendor"],
+            "department": response["department"],
+            "decision": result.decision,
+            "stage_role": result.stage_role,
+            "status": result.status,
+            "awaiting": result.awaiting,
+        },
+    )
+
+    return {"result": result.__dict__, "invoice": response}
 
 
 # ---- contracts ----------------------------------------------------------------------------

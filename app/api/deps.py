@@ -42,6 +42,19 @@ def current_user(
     except PermissionError as exc:
         raise HTTPException(status_code=401, detail="Unknown user") from exc
 
+
+def current_user_function(
+    x_user: str | None = Security(x_user_header),
+    conn: Connection = Depends(get_db, scope="function"),
+) -> User:
+    if not x_user:
+        raise HTTPException(status_code=401, detail="Missing X-User header")
+    try:
+        return get_user(conn, x_user)
+    except PermissionError as exc:
+        raise HTTPException(status_code=401, detail="Unknown user") from exc
+
+
 def get_agent_llm():
     from app.agent.llm import GroqAgentLLM
 
