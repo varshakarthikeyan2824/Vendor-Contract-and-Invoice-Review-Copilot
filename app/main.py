@@ -3,12 +3,14 @@ from contextlib import asynccontextmanager
 
 import structlog
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 
 from app.api.ask import router as ask_router
 from app.api.routes import router
 from app.api.tools import router as tools_router
 from app.db import get_conn
 from app.logging_conf import setup_logging
+from app.ui.routes import router as ui_router
 
 setup_logging()
 log = structlog.get_logger()
@@ -41,6 +43,13 @@ app = FastAPI(
 app.include_router(router)
 app.include_router(tools_router)
 app.include_router(ask_router)
+app.include_router(ui_router)
+
+app.mount(
+    "/ui/static",
+    StaticFiles(directory="app/ui/static"),
+    name="ui-static",
+)
 
 
 @app.get("/health", tags=["system"])

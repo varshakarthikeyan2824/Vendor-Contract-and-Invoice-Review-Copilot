@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}AI Copilot | Invoice Copilot{% endblock %}
+{% block breadcrumb %}AI Copilot{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>AI Finance Copilot</h1>
+        <p>Ask questions about vendor contracts, invoice amounts, and contract compliance.</p>
+    </div>
+    <span class="status status-approved">AI Assistant</span>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Ask the Copilot</h2>
+        <span class="muted">
+            {{ current_user.role|title }} · {{ current_user.department or "All departments" }}
+        </span>
+    </div>
+
+    <div class="panel-body">
+        <div id="chat-messages" style="min-height:280px; max-height:480px; overflow-y:auto; padding:8px;">
+            <div class="finding-item">
+                <strong>Finance Copilot</strong>
+                <p>Hello! I can help you review invoices, find contract terms, and understand discrepancies.</p>
+                <p class="muted">I only access information your demo identity is permitted to see.</p>
+            </div>
+        </div>
+
+        <form id="copilot-form" style="margin-top:20px;">
+            <label for="copilot-question">Your question</label>
+            <textarea
+                id="copilot-question"
+                class="form-control"
+                rows="3"
+                maxlength="1000"
+                required
+                placeholder="Example: What are the payment terms in the Acme contract?"
+            ></textarea>
+
+            <button class="button" type="submit" style="margin-top:12px;">
+                Ask Copilot
+            </button>
+        </form>
+
+        <p id="copilot-status" class="muted"></p>
+    </div>
+</div>
+
+<script>
+const copilotForm = document.getElementById("copilot-form");
+const questionInput = document.getElementById("copilot-question");
+const chatMessages = document.getElementById("chat-messages");
+const copilotStatus = document.getElementById("copilot-status");
+const copilotButton = copilotForm.querySelector("button");
+
+function addMessage(label, content, className) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "finding-item";
+
+    const heading = document.createElement("strong");
+    heading.textContent = label;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = content;
+    paragraph.style.whiteSpace = "pre-wrap";
+
+    wrapper.appendChild(heading);
+    wrapper.appendChild(paragraph);
+
+    if (className) {
+        wrapper.classList.add(className);
+    }
+
+    chatMessages.appendChild(wrapper);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return wrapper;
+}
+
+copilotForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const message = questionInput.value.trim();
+
+    if (!message) {
+        return;
+    }
+
+    addMessage("You", message);
+    questionInput.value = "";
+    copilotButton.disabled = true;
+    copilotStatus.textContent = "Copilot is reviewing your question...";
+
+    try {
+        const response = await fetch("/agent/ask", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-User": "{{ current_user.name }}"
+            },
+            body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to get an answer.");
+        }
+
+        const answerBox = addMessage("Finance Copilot", data.answer);
+
+        if (data.refused) {
+            const refusal = document.createElement("p");
+            refusal.textContent =
+                "Request declined: " + (data.refusal_category || "Out of scope");
+            answerBox.appendChild(refusal);
+        }
+
+        if (data.sources && data.sources.length) {
+            const sourceHeading = document.createElement("strong");
+            sourceHeading.textContent = "Sources";
+            answerBox.appendChild(sourceHeading);
+
+            const sourceList = document.createElement("ul");
+
+            data.sources.forEach(source => {
+                const item = document.createElement("li");
+                item.textContent = source;
+                sourceList.appendChild(item);
+            });
+
+            answerBox.appendChild(sourceList);
+        }
+
+        if (data.steps && data.steps.length) {
+            const stepsHeading = document.createElement("strong");
+            stepsHeading.textContent = "Agent activity";
+            answerBox.appendChild(stepsHeading);
+
+            const stepsList = document.createElement("ul");
+
+            data.steps.forEach(step => {
+                const item = document.createElement("li");
+                item.textContent =
+                    `${step.tool}: ${step.summary} (${step.ok ? "Success" : "Failed"})`;
+                stepsList.appendChild(item);
+            });
+
+            answerBox.appendChild(stepsList);
+        }
+
+        copilotStatus.textContent = "Answer received.";
+
+    } catch (error) {
+        addMessage("Copilot error", error.message);
+        copilotStatus.textContent = "The request could not be completed.";
+    } finally {
+        copilotButton.disabled = false;
+    }
+});
+</script>
+{% endblock %}

@@ -214,6 +214,28 @@ def list_invoices(
     return [{**r, "total": _money(r["total"])} for r in rows]
 
 
+@router.get("/contracts", tags=["contracts"])
+def list_contracts(
+    vendor: str | None = Query(default=None, min_length=1, max_length=200),
+    user: User = Depends(current_user),
+    conn: Connection = Depends(get_db),
+) -> list[dict]:
+    sql = """SELECT contract_ref, vendor, department, effective_date, expiry_date
+             FROM contracts WHERE true"""
+    params: list = []
+
+    department = visible_department(user)
+    if department is not None:
+        sql += " AND department = %s"
+        params.append(department)
+
+    if vendor:
+        sql += " AND vendor ILIKE %s"
+        params.append(f"%{vendor.strip()}%")
+
+    return conn.execute(sql + " ORDER BY contract_ref", params).fetchall()
+
+
 @router.get("/invoices/{invoice_id}", tags=["invoices"])
 def get_invoice(
     invoice_id: int, user: User = Depends(current_user), conn: Connection = Depends(get_db)
@@ -276,20 +298,6 @@ def decide_invoice(
 
 
 # ---- contracts ----------------------------------------------------------------------------
-
-
-@router.get("/contracts", tags=["contracts"])
-def list_contracts(
-    user: User = Depends(current_user), conn: Connection = Depends(get_db)
-) -> list[dict]:
-    sql = """SELECT contract_ref, vendor, department, effective_date, expiry_date
-             FROM contracts WHERE true"""
-    params: list = []
-    department = visible_department(user)
-    if department is not None:
-        sql += " AND department = %s"
-        params.append(department)
-    return conn.execute(sql + " ORDER BY contract_ref", params).fetchall()
 
 
 @router.get("/contracts/{contract_ref}", tags=["contracts"])

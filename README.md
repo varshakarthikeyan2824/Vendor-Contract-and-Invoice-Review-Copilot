@@ -11,6 +11,21 @@ curl localhost:8000/health  # {"status":"ok"}
 ```
 n8n runs at http://localhost:5678.
 
+## Application UI
+
+Open http://localhost:8000/ui/ after starting the application.
+
+The application provides:
+
+- **Overview:** Invoice review dashboard and summary.
+- **Invoices:** Browse invoices and inspect invoice details.
+- **Approval Centre:** Review flagged invoices and manage approval decisions.
+- **Vendor Contracts:** Browse contracts and inspect contract clauses.
+- **AI Copilot:** Ask questions about vendor contracts and invoices with clause citations.
+- **Audit Trail:** Review recorded invoice and approval activities.
+
+Use the demo identity selector to switch between department reviewers and the finance controller. Access to invoices, contracts, and audit information is restricted according to the signed-in user's permissions.
+
 ## Dev
 ```bash
 pip install -e ".[dev]"

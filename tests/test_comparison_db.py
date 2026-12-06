@@ -54,6 +54,41 @@ def test_vendor_match_ignores_case_and_edge_spaces(db):
     assert find_contract(db, user, f"  {NIMBUS.upper()} ", date(2026, 6, 1)) is not None
 
 
+@pytest.mark.parametrize(
+    ("short_name", "expected_ref"),
+    [
+        ("Brightwave", "MSA-Brightwave-2026"),
+        ("Nimbus", "MSA-Nimbus-2026"),
+        ("Corelink", "MSA-Corelink-2025"),
+        ("SafeGuard", "SVC-SafeGuard-2026"),
+    ],
+)
+def test_short_vendor_names_find_the_matching_contract(db, short_name, expected_ref):
+    user = get_user(db, "controller")
+    contract = find_contract(db, user, short_name, date(2026, 6, 1))
+
+    assert contract is not None
+    assert contract.ref == expected_ref
+
+
+def test_ambiguous_short_vendor_name_finds_nothing(db):
+    db.execute(
+        """INSERT INTO contracts (contract_ref, vendor, department, effective_date, expiry_date,
+                                  source_file, terms)
+           SELECT 'MSA-Brightwave-Alt-Test', 'Brightwave Services Ltd', department,
+                  '2026-01-01', '2027-12-31', source_file, terms
+           FROM contracts WHERE contract_ref = 'MSA-Brightwave-2026'"""
+    )
+
+    user = get_user(db, "controller")
+    assert find_contract(db, user, "Brightwave", date(2026, 6, 1)) is None
+
+
+def test_reviewer_cannot_find_another_departments_contract_by_short_name(db):
+    user = get_user(db, "it_reviewer")
+    assert find_contract(db, user, "GreenLeaf", date(2026, 6, 1)) is None
+
+
 def test_missing_vendor_or_unknown_vendor_finds_nothing(db):
     user = get_user(db, "controller")
     assert find_contract(db, user, None, date(2026, 6, 1)) is None

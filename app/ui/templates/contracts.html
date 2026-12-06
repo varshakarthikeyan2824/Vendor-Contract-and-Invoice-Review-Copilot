@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Vendor Contracts | Invoice Copilot{% endblock %}
+{% block breadcrumb %}Vendor Contracts{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Vendor Contracts</h1>
+        <p>Search agreements and review their terms and clauses.</p>
+    </div>
+    <span class="muted">{{ contracts|length }} contracts</span>
+</div>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Contract register</h2>
+        <span class="muted">
+            {% if current_user.role == "controller" %}
+                All departments
+            {% else %}
+                {{ current_user.department }} department
+            {% endif %}
+        </span>
+    </div>
+
+    <div class="panel-body">
+        <form method="get" action="/ui/contracts"
+              style="display:grid; grid-template-columns: 1fr auto; gap:12px; margin-bottom:20px;">
+            <input type="hidden" name="user" value="{{ current_user.name }}">
+
+            <input
+                class="form-control"
+                type="text"
+                name="vendor"
+                placeholder="Search vendor name"
+                value="{{ vendor }}"
+            >
+
+            <button class="button" type="submit">Search</button>
+        </form>
+
+        {% if contracts %}
+        <div style="overflow-x:auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Contract reference</th>
+                        <th>Vendor</th>
+                        <th>Department</th>
+                        <th>Effective date</th>
+                        <th>Expiry date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contract in contracts %}
+                    <tr>
+                        <td><strong>{{ contract.contract_ref }}</strong></td>
+                        <td>{{ contract.vendor }}</td>
+                        <td>{{ contract.department }}</td>
+                        <td>{{ contract.effective_date or "—" }}</td>
+                        <td>{{ contract.expiry_date or "—" }}</td>
+                        <td>
+                            <a
+                                class="button button-secondary"
+                                href="/ui/contracts/{{ contract.contract_ref }}?user={{ current_user.name }}"
+                            >
+                                View clauses
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            No contracts found for your search.
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

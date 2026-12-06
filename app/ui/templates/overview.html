@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Overview | FinCore{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <h1>Overview</h1>
+        <p>Monitor invoice processing and approval activity.</p>
+    </div>
+</section>
+
+<section class="kpi-grid">
+    <article class="kpi-card">
+        <span class="kpi-label">Total invoices</span>
+        <strong class="kpi-value">{{ metrics.total }}</strong>
+        <span class="kpi-note">Invoices received</span>
+    </article>
+
+    <article class="kpi-card">
+        <span class="kpi-label">Processed</span>
+        <strong class="kpi-value">{{ metrics.processed }}</strong>
+        <span class="kpi-note">Clean, approved or rejected</span>
+    </article>
+
+    <article class="kpi-card">
+        <span class="kpi-label">Pending approval</span>
+        <strong class="kpi-value">{{ metrics.pending }}</strong>
+        <span class="kpi-note">Awaiting a decision</span>
+    </article>
+
+    <article class="kpi-card">
+        <span class="kpi-label">Flagged</span>
+        <strong class="kpi-value">{{ metrics.flagged }}</strong>
+        <span class="kpi-note">Invoices with discrepancies</span>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel">
+        <h2>Department breakdown</h2>
+        <p>Invoice distribution across visible departments.</p>
+        <div id="department-breakdown">
+            {% if departments %}
+                {% for item in departments %}
+                <div class="department-row">
+                    <span>{{ item.department }}</span>
+                    <strong>{{ item.invoice_count }}</strong>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No invoice data available.</p>
+            {% endif %}
+        </div>
+    </article>
+
+    <article class="panel">
+        <h2>Financial exposure</h2>
+        <p>Value of flagged and unreadable invoices.</p>
+        <strong class="kpi-value">
+            ₹{{ "{:,.2f}".format(metrics.exposure) }}
+        </strong>
+    </article>
+</section>
+
+<section class="panel">
+    <h2>Recent invoice activity</h2>
+    <p>Latest invoices received and reviewed.</p>
+
+    {% if recent_invoices %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Invoice</th>
+                    <th>Vendor</th>
+                    <th>Department</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for invoice in recent_invoices %}
+                <tr>
+                    <td>{{ invoice.invoice_number or "—" }}</td>
+                    <td>{{ invoice.vendor or "—" }}</td>
+                    <td>{{ invoice.department }}</td>
+                    <td>₹{{ "{:,.2f}".format(invoice.total or 0) }}</td>
+                    <td>{{ invoice.status|replace("_", " ")|title }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No invoices received yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

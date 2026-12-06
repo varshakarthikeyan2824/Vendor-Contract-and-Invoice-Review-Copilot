@@ -1,0 +1,176 @@
+
+{% extends "base.html" %}
+
+{% block title %}Invoices{% endblock %}
+{% block breadcrumb %}Invoices{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Invoices</h1>
+        <p>Review submitted invoices and track their processing status.</p>
+    </div>
+    <a href="#upload-form" class="button">＋ Upload invoice</a>
+</div>
+<div class="panel" id="upload-form" style="margin-bottom:20px;">
+    <div class="panel-header">
+        <h2>Upload invoice</h2>
+        <span class="muted">PDF, PNG or JPG · Maximum 10 MB</span>
+    </div>
+
+    <div class="panel-body">
+        <form id="invoice-upload-form">
+            <input type="hidden" id="upload-user"
+                   value="{{ current_user.name }}">
+
+            <input class="form-control" type="file" id="invoice-file"
+                   name="file" accept=".pdf,.png,.jpg,.jpeg"
+                   required>
+
+            <button class="button" type="submit" style="margin-top:14px;">
+                Upload and review
+            </button>
+        </form>
+
+        <p id="upload-result" class="muted"></p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Invoice register</h2>
+        <span class="muted">{{ invoices|length }} records</span>
+    </div>
+
+    <div class="panel-body">
+        <form method="get" action="/ui/invoices"
+              style="display:grid; grid-template-columns: 1fr 220px auto; gap:12px; margin-bottom:20px;">
+            <input type="hidden" name="user" value="{{ current_user.name }}">
+
+            <input
+                class="form-control"
+                type="text"
+                name="invoice_number"
+                placeholder="Search invoice number"
+                value="{{ invoice_number }}"
+            >
+
+            <select class="form-control" name="status">
+                <option value="">All statuses</option>
+                {% for item in [
+                    "extracted",
+                    "needs_human_review",
+                    "clean",
+                    "flagged",
+                    "approved",
+                    "rejected"
+                ] %}
+                <option value="{{ item }}"
+                    {% if selected_status == item %}selected{% endif %}>
+                    {{ item|replace("_", " ")|title }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button class="button" type="submit">Apply filters</button>
+        </form>
+
+        {% if invoices %}
+        <div style="overflow-x:auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Invoice number</th>
+                        <th>Vendor</th>
+                        <th>Department</th>
+                        <th>Invoice date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Awaiting</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for invoice in invoices %}
+                    <tr>
+                        <td><strong>{{ invoice.invoice_number or "—" }}</strong></td>
+                        <td>{{ invoice.vendor or "—" }}</td>
+                        <td>{{ invoice.department }}</td>
+                        <td>{{ invoice.invoice_date or "—" }}</td>
+                        <td>
+                            {% if invoice.total is not none %}
+                                ₹{{ "{:,.2f}".format(invoice.total) }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="status status-{{ invoice.status }}">
+                                {{ invoice.status|replace("_", " ")|title }}
+                            </span>
+                        </td>
+                        <td>{{ invoice.awaiting|title if invoice.awaiting else "—" }}</td>
+                        <td>
+                            <a href="/ui/invoices/{{ invoice.id }}?user={{ current_user.name }}"
+                               class="button button-secondary">View details</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            No invoices found for the selected filters.
+        </div>
+        {% endif %}
+    </div>
+</div>
+<script>
+document.getElementById("invoice-upload-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const fileInput = document.getElementById("invoice-file");
+    const result = document.getElementById("upload-result");
+    const button = event.target.querySelector("button");
+
+    if (!fileInput.files.length) {
+        result.textContent = "Please select an invoice file.";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    button.disabled = true;
+    button.textContent = "Processing...";
+    result.textContent = "Uploading and reviewing invoice...";
+
+    try {
+        const response = await fetch("/invoices", {
+            method: "POST",
+            headers: {
+                "X-User": document.getElementById("upload-user").value
+            },
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Invoice upload failed.");
+        }
+
+        result.textContent =
+            `Invoice uploaded successfully. Invoice ID: ${data.id ?? "Created"}. Status: ${data.status ?? "Processed"}.`;
+
+        setTimeout(() => window.location.reload(), 1500);
+    } catch (error) {
+        result.textContent = error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "Upload and review";
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block title %}Invoice {{ invoice.invoice_number or invoice.id }} | Invoice Copilot{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <div class="breadcrumb">
+            <a href="/ui/invoices?user={{ current_user.name }}">Invoices</a>
+            <span>/</span>
+            <span>Invoice details</span>
+        </div>
+        <h1>{{ invoice.invoice_number or "Invoice #" ~ invoice.id }}</h1>
+        <p>{{ invoice.vendor or "Unknown vendor" }} · {{ invoice.department or "Unassigned" }}</p>
+    </div>
+    <span class="status status-{{ (invoice.status or 'extracted')|lower|replace('_', '-') }}">
+        {{ (invoice.status or 'extracted')|replace('_', ' ')|title }}
+    </span>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <span class="kpi-label">Invoice amount</span>
+        <strong>{{ "%.2f"|format(invoice.total or 0) }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">Invoice date</span>
+        <strong>{{ invoice.invoice_date or "—" }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">Extraction confidence</span>
+        <strong>
+            {% if invoice.confidence is not none %}
+                {{ "%.0f"|format(invoice.confidence * 100) }}%
+            {% else %}
+                —
+            {% endif %}
+        </strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">Awaiting approval</span>
+        <strong>{{ invoice.awaiting or "None" }}</strong>
+    </div>
+</div>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Invoice information</h2>
+    </div>
+    <div class="panel-body">
+        <div class="detail-grid">
+            <div>
+                <span class="kpi-label">Invoice number</span>
+                <strong>{{ invoice.invoice_number or "—" }}</strong>
+            </div>
+            <div>
+                <span class="kpi-label">Vendor</span>
+                <strong>{{ invoice.vendor or "—" }}</strong>
+            </div>
+            <div>
+                <span class="kpi-label">Department</span>
+                <strong>{{ invoice.department or "—" }}</strong>
+            </div>
+            <div>
+                <span class="kpi-label">Source file</span>
+                <strong>{{ invoice.source_file or "—" }}</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Extracted line items</h2>
+    </div>
+    <div class="panel-body">
+        {% set extracted = invoice.extracted or {} %}
+        {% set lines = extracted.get("lines", []) %}
+        {% if lines %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Unit rate</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for line in lines %}
+                    <tr>
+                        <td>{{ line.get("description") or "—" }}</td>
+                        <td>{{ line.get("quantity") or "—" }}</td>
+                        <td>{{ line.get("unit") or "—" }}</td>
+                        <td>{{ line.get("unit_rate") or "—" }}</td>
+                        <td>{{ line.get("amount") or "—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">No line items were extracted for this invoice.</div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Contract review findings</h2>
+        <span>{{ invoice.findings|length }} findings</span>
+    </div>
+    <div class="panel-body">
+        {% if invoice.findings %}
+            {% for finding in invoice.findings %}
+            <div class="finding-item">
+                <div class="finding-heading">
+                    <strong>{{ finding.type|replace('_', ' ')|title }}</strong>
+                </div>
+                <p>{{ finding.explanation }}</p>
+                {% if finding.expected %}
+                <p><strong>Expected:</strong> {{ finding.expected }}</p>
+                {% endif %}
+                {% if finding.actual %}
+                <p><strong>Actual:</strong> {{ finding.actual }}</p>
+                {% endif %}
+                {% if finding.citation %}
+                <p class="citation"><strong>Contract reference:</strong> {{ finding.citation }}</p>
+                {% endif %}
+                {% if finding.clause_text %}
+                <blockquote>{{ finding.clause_text }}</blockquote>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="empty-state">No contract review findings are recorded for this invoice.</div>
+        {% endif %}
+    </div>
+</section>
+
+
+{% if invoice.awaiting == current_user.role
+      and invoice.status in ["flagged", "needs_human_review"] %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>Review decision</h2>
+        <span class="muted">Your approval is required</span>
+    </div>
+
+    <div class="panel-body">
+        {% if invoice.status == "needs_human_review" %}
+        <p>This invoice requires manual review. Reject it and request a clearer copy.</p>
+        {% else %}
+        <p>Review the contract findings before approving or rejecting this invoice.</p>
+        {% endif %}
+
+        <form id="decision-form">
+            <label for="decision-comment">Review comment (required)</label>
+            <textarea
+                id="decision-comment"
+                class="form-control"
+                minlength="3"
+                maxlength="2000"
+                required
+                placeholder="Explain your approval or rejection..."
+            ></textarea>
+
+            <div style="display:flex; gap:12px; margin-top:14px;">
+                {% if invoice.status != "needs_human_review" %}
+                <button class="button" type="submit" data-decision="approve">
+                    Approve
+                </button>
+                {% endif %}
+
+                <button class="button button-secondary"
+                        type="submit" data-decision="reject">
+                    Reject
+                </button>
+            </div>
+        </form>
+
+        <p id="decision-result" class="muted"></p>
+    </div>
+</section>
+{% endif %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>Approval history</h2>
+    </div>
+    <div class="panel-body">
+        {% if invoice.decision_history %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Reviewed by</th>
+                        <th>Decision</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for decision in invoice.decision_history %}
+                    <tr>
+                        <td>{{ decision.stage or "—" }}</td>
+                        <td>{{ decision.decided_by or "—" }}</td>
+                        <td>{{ decision.decision or "—" }}</td>
+                        <td>{{ decision.comment or "—" }}</td>
+                        <td>{{ decision.decided_at or "—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">No approval decisions have been recorded yet.</div>
+        {% endif %}
+    </div>
+</section>
+
+<a class="button button-secondary" href="/ui/invoices?user={{ current_user.name }}">
+    Back to invoices
+</a>
+<script>
+const decisionForm = document.getElementById("decision-form");
+
+if (decisionForm) {
+    decisionForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const decision = event.submitter.dataset.decision;
+        const comment = document.getElementById("decision-comment").value.trim();
+        const result = document.getElementById("decision-result");
+        const buttons = decisionForm.querySelectorAll("button");
+
+        if (comment.length < 3) {
+            result.textContent = "Please enter a comment of at least 3 characters.";
+            return;
+        }
+
+        buttons.forEach(button => button.disabled = true);
+        result.textContent = "Submitting your decision...";
+
+        try {
+            const response = await fetch(
+                "/invoices/{{ invoice.id }}/decision",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-User": "{{ current_user.name }}"
+                    },
+                    body: JSON.stringify({
+                        decision: decision,
+                        comment: comment
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Unable to submit decision.");
+            }
+
+            result.textContent = "Decision recorded successfully.";
+            setTimeout(() => window.location.reload(), 1200);
+
+        } catch (error) {
+            result.textContent = error.message;
+            buttons.forEach(button => button.disabled = false);
+        }
+    });
+}
+</script>
+{% endblock %}

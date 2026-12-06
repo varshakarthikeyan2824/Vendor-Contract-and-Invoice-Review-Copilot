@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Approval Centre | Invoice Copilot{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Approval Centre</h1>
+        <p>Review invoices awaiting your approval at the current workflow stage.</p>
+    </div>
+    <span class="status status-flagged">{{ approvals|length }} pending</span>
+</div>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Invoices awaiting your decision</h2>
+        <span>{{ current_user.role|title }} · {{ current_user.department or "All departments" }}</span>
+    </div>
+
+    <div class="panel-body">
+        {% if approvals %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Invoice</th>
+                        <th>Vendor</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Approval stage</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in approvals %}
+                    <tr>
+                        <td><strong>{{ item.invoice_number or "—" }}</strong></td>
+                        <td>{{ item.vendor or "—" }}</td>
+                        <td>{{ item.department or "—" }}</td>
+                        <td>{{ item.invoice_date or "—" }}</td>
+                        <td>
+                            {% if item.total is not none %}
+                                ₹{{ "{:,.2f}".format(item.total) }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="status status-{{ item.status|replace('_', '-') }}">
+                                {{ item.status|replace("_", " ")|title }}
+                            </span>
+                        </td>
+                        <td>{{ item.required_role|title }}</td>
+                        <td>
+                            <a class="button button-secondary"
+                               href="/ui/invoices/{{ item.invoice_id }}?user={{ current_user.name }}">
+                                Review
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No pending approvals</h3>
+            <p>There are currently no invoices awaiting your decision.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

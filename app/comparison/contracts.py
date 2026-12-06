@@ -26,28 +26,48 @@ def _load_clauses(conn: Connection, contract_id: int) -> dict[str, ClauseRef]:
 def find_contract(
     conn: Connection, user: User, vendor: str | None, on_date: date | None
 ) -> ContractRecord | None:
-    """The contract for this vendor, preferring one valid on the invoice date.
-
-    Searches only the user's department (controllers: all). A contract the user may not see
-    is indistinguishable from one that does not exist, so nothing leaks.
-    """
-    if not vendor:
+    """Find a visible vendor contract using exact or unambiguous partial matching."""
+    if not vendor or not vendor.strip():
         return None
+
+    def normalize(value: str) -> str:
+        return "".join(char.lower() for char in value if char.isalnum())
+
+    search_name = normalize(vendor)
+    if not search_name:
+        return None
+
     sql = (
         "SELECT id, contract_ref, vendor, department, effective_date, expiry_date, terms "
-        "FROM contracts WHERE lower(vendor) = lower(%s)"
+        "FROM contracts"
     )
-    params: list = [vendor.strip()]
+    params = []
     department = visible_department(user)
+
     if department is not None:
-        sql += " AND department = %s"
+        sql += " WHERE department = %s"
         params.append(department)
+
     rows = conn.execute(sql, params).fetchall()
-    if not rows:
-        return None
+
+    # Prefer an exact vendor-name match.
+    exact_rows = [r for r in rows if normalize(r["vendor"]) == search_name]
+
+    if exact_rows:
+        rows = exact_rows
+    else:
+        # Accept a shortened name only when it identifies one vendor.
+        matches = [r for r in rows if search_name in normalize(r["vendor"])]
+        matched_vendors = {normalize(r["vendor"]) for r in matches}
+
+        if len(matched_vendors) != 1:
+            return None
+
+        rows = matches
 
     covering = [r for r in rows if on_date and r["effective_date"] <= on_date <= r["expiry_date"]]
     row = covering[0] if covering else max(rows, key=lambda r: r["expiry_date"])
+
     return ContractRecord(
         contract_id=row["id"],
         ref=row["contract_ref"],

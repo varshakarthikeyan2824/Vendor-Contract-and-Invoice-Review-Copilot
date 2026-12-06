@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ contract.contract_ref }} | Invoice Copilot{% endblock %}
+{% block breadcrumb %}Vendor Contracts / Contract Details{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <div class="breadcrumb">
+            <a href="/ui/contracts?user={{ current_user.name }}">Vendor Contracts</a>
+            <span>/</span>
+            <span>Contract details</span>
+        </div>
+        <h1>{{ contract.contract_ref }}</h1>
+        <p>{{ contract.vendor }} · {{ contract.department }}</p>
+    </div>
+    <span class="status status-approved">Contract</span>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <span class="kpi-label">Vendor</span>
+        <strong>{{ contract.vendor }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">Department</span>
+        <strong>{{ contract.department }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">Effective date</span>
+        <strong>{{ contract.effective_date or "—" }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">Expiry date</span>
+        <strong>{{ contract.expiry_date or "—" }}</strong>
+    </div>
+</div>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Contract clauses</h2>
+        <span class="muted">{{ clauses|length }} clauses</span>
+    </div>
+
+    <div class="panel-body">
+        {% if clauses %}
+            {% for clause in clauses %}
+            <article class="finding-item">
+                <div class="finding-heading">
+                    <strong>
+                        {{ clause.clause_ref }} — {{ clause.clause_title }}
+                    </strong>
+                    <span class="muted">{{ clause.clause_type or "General" }}</span>
+                </div>
+                <p style="white-space:pre-wrap;">{{ clause.content }}</p>
+            </article>
+            {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            No clauses are recorded for this contract.
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<a class="button button-secondary"
+   href="/ui/contracts?user={{ current_user.name }}">
+    Back to contracts
+</a>
+{% endblock %}

@@ -364,6 +364,9 @@ def test_the_briefing_covers_scope_sources_and_untrusted_tool_output():
         "cannot approve",
         "out_of_scope",
         "invoice numbers",
+        "separate explicit contract requirements",
+        "never infer a penalty",
+        "notice period only establishes",
     ):
         assert phrase in text
 
