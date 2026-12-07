@@ -2,7 +2,7 @@
 
 import pytest
 
-from tests.test_api import first
+from tests.test_api import REVIEWER_OF, first
 from tests.test_approvals import BIG_IT, SMALL_IT
 
 NIMBUS = {"vendor": "Nimbus Cloud Services Pvt Ltd", "on_date": "2026-06-01"}
@@ -119,6 +119,20 @@ def test_a_non_numeric_invoice_id_is_422(api):
     r = api.client.post("/tools/compare-invoice/abc", headers={"X-User": "controller"})
     assert r.status_code == 422
 
+def test_clean_comparison_returns_invoice_and_checked_clause_citations(api):
+    g = first("clean")
+    user = REVIEWER_OF[g["department"]]
+
+    invoice_id = api.upload(user, g).json()["id"]
+    body = compare(api, user, invoice_id).json()
+
+    assert body["status"] == "clean"
+    assert body["invoice_number"] == g["expected_extraction"]["invoice_number"]
+    assert body["checked_clauses"]
+    assert all(
+        citation.startswith(g["contract_ref"])
+        for citation in body["checked_clauses"]
+    )
 
 # ---- the tools are described for the agent -------------------------------------------------
 

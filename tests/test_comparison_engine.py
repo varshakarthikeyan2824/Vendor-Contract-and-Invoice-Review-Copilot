@@ -166,7 +166,11 @@ def test_several_problems_are_all_reported():
     assert {"wrong_rate", "over_cap"} <= types
 
 
-def test_every_finding_with_a_contract_cites_a_clause():
+def test_every_finding_has_a_supporting_source():
     for g in CHECKABLE:
         for f in compare(extraction(g), contract(g["contract_ref"])):
-            assert f.citation and f.citation.startswith(g["contract_ref"])
+            assert f.citation
+            assert (
+                f.citation.startswith(g["contract_ref"])
+                or f.citation.startswith("Invoice ")
+            )

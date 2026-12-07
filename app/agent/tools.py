@@ -170,9 +170,11 @@ TOOLS: dict[str, ToolSpec] = {
         ),
         ToolSpec(
             "compare_invoice",
-            "Check one stored invoice against its contract (rate, volume cap, validity, "
-            "arithmetic, unknown vendor). Returns the findings with the clause that proves "
-            "each. It never approves or rejects anything.",
+           "Check one stored invoice against its contract (rate, volume cap, validity, "
+            "arithmetic, unknown vendor). Returns findings and the exact text of every "
+            "contract clause checked,with citations.For clean invoices,use checked_clause_evidence "
+            "to explain which contract terms were verified. Never invent values or infer "
+            "invoice quantities from totals. It never approves or rejects anything.",
             CompareInvoiceArgs,
             _compare_invoice,
         ),
@@ -208,14 +210,40 @@ def tool_schemas() -> list[dict]:
 
 
 def citations_in(name: str, data: dict) -> list[str]:
-    if name == "find_contract" and data.get("found"):
-        return [c["citation"] for c in data["contract"]["clauses"].values()]
-    if name == "search_contract_clauses":
-        return [r["citation"] for r in data.get("results", [])]
-    if name == "compare_invoice":
-        return [f["citation"] for f in data.get("findings", []) if f.get("citation")]
-    return []
+    citations: list[str] = []
 
+    if name == "find_contract" and data.get("found"):
+        citations.extend(
+            clause["citation"]
+            for clause in data["contract"]["clauses"].values()
+        )
+
+    elif name == "search_contract_clauses":
+        citations.extend(
+            result["citation"]
+            for result in data.get("results", [])
+        )
+
+    elif name == "find_invoices":
+        citations.extend(
+            f"Invoice {invoice['invoice_number']}"
+            for invoice in data.get("invoices", [])
+            if invoice.get("invoice_number")
+        )
+
+    elif name == "compare_invoice":
+        if data.get("invoice_number"):
+            citations.append(f"Invoice {data['invoice_number']}")
+
+        citations.extend(data.get("checked_clauses", []))
+
+        citations.extend(
+            finding["citation"]
+            for finding in data.get("findings", [])
+            if finding.get("citation")
+        )
+
+    return list(dict.fromkeys(citations))
 
 def _error(message: str, status: int | None = None) -> ToolOutcome:
     payload: dict = {"error": message}

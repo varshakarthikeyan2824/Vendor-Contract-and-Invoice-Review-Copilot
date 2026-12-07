@@ -59,10 +59,12 @@ class FindingOut(BaseModel):
 
 class CompareResponse(BaseModel):
     invoice_id: int
+    invoice_number: str | None
     status: str
     awaiting: str | None
     findings: list[FindingOut]
-
+    checked_clauses: list[str]
+    checked_clause_evidence: list[ClauseOut]
 
 @router.post("/find-contract", response_model=FindContractResponse)
 def find_contract_tool(
@@ -125,7 +127,13 @@ def compare_invoice_tool(
     return CompareResponse(
         invoice_id=result.invoice_id,
         status=result.status,
-        awaiting=stage["required_role"] if stage else None,
+        invoice_number=result.invoice_number,
+        checked_clauses=[clause.citation for clause in result.checked_clauses],
+        checked_clause_evidence=[
+            ClauseOut(citation=clause.citation, text=clause.text)
+            for clause in result.checked_clauses
+            ],
+            awaiting=stage["required_role"] if stage else None,
         findings=[
             FindingOut(
                 type=f.type,
@@ -133,7 +141,7 @@ def compare_invoice_tool(
                 expected=f.expected,
                 actual=f.actual,
                 citation=f.citation,
-            )
+             )
             for f in result.findings
         ],
     )

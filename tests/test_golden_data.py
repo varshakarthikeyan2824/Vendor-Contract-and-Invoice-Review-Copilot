@@ -29,13 +29,22 @@ def test_every_error_type_present():
     } <= cats
 
 
-def test_citations_point_to_real_clauses():
+def test_citations_point_to_real_sources():
     for g in GOLDEN:
         for f in g["expected_findings"]:
-            if f["citation"]:
-                ref, clause = f["citation"].split(", ", 1)
-                assert clause in CONTRACTS[ref]["clauses"].values()
+            citation = f["citation"]
 
+            if not citation:
+                continue
+
+            if citation.startswith("Invoice "):
+                assert citation == (
+                    f"Invoice {g['expected_extraction']['invoice_number']}"
+                )
+                continue
+
+            ref, clause = citation.split(", ", 1)
+            assert clause in CONTRACTS[ref]["clauses"].values()
 
 def test_clean_invoices_really_are_clean():
     for g in (x for x in GOLDEN if x["category"] == "clean"):

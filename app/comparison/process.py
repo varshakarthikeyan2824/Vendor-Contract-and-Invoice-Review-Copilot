@@ -9,8 +9,9 @@ from app.approvals.service import clear_approvals, open_approvals
 from app.auth import User, visible_department
 from app.comparison.contracts import find_contract
 from app.comparison.engine import (
+    ClauseRef,
     Finding,
-    compare,
+    compare_with_evidence,
     low_confidence_finding,
     unknown_vendor_finding,
 )
@@ -18,17 +19,18 @@ from app.extraction.schema import InvoiceExtraction
 
 PROCESSABLE = ("extracted", "needs_human_review", "clean", "flagged")
 
-
 @dataclass
 class ProcessResult:
     invoice_id: int
+    invoice_number: str | None
     status: str
     findings: list[Finding]
-
+    checked_clauses: list[ClauseRef]
 
 def process_invoice(conn: Connection, user: User, invoice_id: int) -> ProcessResult:
     row = conn.execute(
-        "SELECT id, status, department, total, extraction FROM invoices WHERE id = %s",
+        "SELECT id, invoice_number, status, department, total, extraction " \
+        "FROM invoices WHERE id = %s",
         (invoice_id,),
     ).fetchone()
     if row is None:
@@ -44,17 +46,23 @@ def process_invoice(conn: Connection, user: User, invoice_id: int) -> ProcessRes
     extracted = payload.get("extracted")
     trusted = row["status"] != "needs_human_review" and extracted is not None
 
+    checked_clauses: list[ClauseRef] = []
+
     if not trusted:
         findings = [low_confidence_finding(payload.get("issues", []))]
         status = "needs_human_review"
     else:
         ex = InvoiceExtraction.model_validate(extracted)
         contract = find_contract(conn, user, ex.vendor, ex.invoice_date)
-        findings = (
-            [unknown_vendor_finding(ex.vendor)] if contract is None else compare(ex, contract)
-        )
-        status = "flagged" if findings else "clean"
 
+        if contract is None:
+            findings = [unknown_vendor_finding(ex.vendor)]
+        else:
+            comparison = compare_with_evidence(ex, contract)
+            findings = comparison.findings
+            checked_clauses = comparison.checked_clauses
+
+        status = "flagged" if findings else "clean"
     conn.execute("DELETE FROM findings WHERE invoice_id = %s", (invoice_id,))
     for f in findings:
         conn.execute(
@@ -78,8 +86,13 @@ def process_invoice(conn: Connection, user: User, invoice_id: int) -> ProcessRes
             Jsonb({"status": status, "findings": [f.type for f in findings]}),
         ),
     )
-    return ProcessResult(invoice_id, status, findings)
-
+    return ProcessResult(
+        invoice_id=invoice_id,
+        invoice_number=row["invoice_number"],
+        status=status,
+        findings=findings,
+        checked_clauses=checked_clauses,
+    )
 
 def process_all(conn: Connection, user: User) -> list[ProcessResult]:
     """Process every invoice this user is allowed to see."""

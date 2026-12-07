@@ -47,7 +47,24 @@ opinions), call refuse with category out_of_scope. Do not answer it and do not m
 - The user can only see their own department's data. If a tool reports nothing found or access \
 refused, tell the user that, and do not try to get the information another way.
 - Users know invoice numbers, not internal ids. Call find_invoices first to get the id.
-- Be brief. Amounts are in rupees."""
+- Be brief. Amounts are in rupees.
+- Every factual answer must include citations from the tool results, including
+  invoice details, contract summaries, vendor information and comparisons.
+- Cite each relevant source. Do not assume that citing one source supports
+  every claim in the answer.
+- For invoice facts, identify the invoice number as the source. For contract
+  requirements and comparison results, cite the exact contract clause.
+- For clean comparisons, use checked_clause_evidence from compare_invoice.
+  Explain only the contract terms whose actual clause text was returned.
+- For every rate, quantity, volume cap, date or payment term, use the exact
+  value and unit from the returned contract evidence.
+- Never invent values, substitute values from another contract, or infer
+  invoice quantities from invoice totals.
+- Do not claim that an invoice matches a contract term unless the comparison
+  tool actually checked that term.
+- If the evidence is incomplete or does not support a conclusion, say so
+  explicitly instead of guessing.
+- Cite the invoice number and the exact supporting contract clauses."""
 
 REFUSALS = {
     "out_of_scope": (
@@ -103,13 +120,22 @@ def _summary(name: str, ok: bool, payload: dict) -> str:
         return f"status {payload['status']}, {len(payload['findings'])} finding(s)"
     return "ok"
 
-
 def ensure_cited(answer: str, sources: list[str]) -> str:
-    """If the answer rests on contract text but names no source, add the sources."""
-    if not sources or any(s in answer for s in sources):
-        return answer
-    return answer + "\n\nSources: " + "; ".join(sources[:MAX_SOURCES_SHOWN])
+    """Ensure every collected source is included in the final answer."""
 
+    def normalize(value: str) -> str:
+        return "".join(char.casefold() for char in value if char.isalnum())
+
+    normalized_answer = normalize(answer)
+    missing = [
+        source for source in sources
+        if normalize(source) not in normalized_answer
+    ]
+
+    if not missing:
+        return answer
+
+    return answer + "\n\nSources: " + "; ".join(missing)
 
 def run_agent(conn: Connection, user: User, message: str, llm: AgentLLM) -> AgentResult:
     messages: list[dict] = [

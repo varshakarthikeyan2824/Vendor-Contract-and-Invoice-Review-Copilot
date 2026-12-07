@@ -45,9 +45,15 @@ class Finding:
     chunk_id: int | None = None
 
 
+@dataclass
+class ComparisonResult:
+    findings: list[Finding]
+    checked_clauses: list[ClauseRef]
+
+
 def _finding(c: ContractRecord, clause_type: str, type_: str, text: str, exp=None, act=None):
     clause = c.clauses.get(clause_type)
-    citation = clause.citation if clause else f"{c.ref}, {clause_type} clause"
+    citation = clause.citation if clause else None
     return Finding(type_, text, exp, act, citation, clause.chunk_id if clause else None)
 
 
@@ -139,8 +145,18 @@ def _check_cap(ex: InvoiceExtraction, c: ContractRecord) -> list[Finding]:
 
 
 def _check_arithmetic(ex: InvoiceExtraction, c: ContractRecord) -> list[Finding]:
-    def bad(text: str, exp: float, act: float) -> Finding:
-        return _finding(c, "rates", "arithmetic", text, inr(exp), inr(act))
+    def bad(
+        text: str, exp: float, act: float, clause_type: str | None = None
+    ) -> Finding:
+        if clause_type is None:
+            return Finding(
+                "arithmetic",
+                text,
+                inr(exp),
+                inr(act),
+                f"Invoice {ex.invoice_number}" if ex.invoice_number else "Invoice",
+            )
+        return _finding(c, clause_type, "arithmetic", text, inr(exp), inr(act))
 
     findings = []
     for ln in ex.lines:
@@ -175,6 +191,7 @@ def _check_arithmetic(ex: InvoiceExtraction, c: ContractRecord) -> list[Finding]
                     f"shows {inr(ex.tax)}.",
                     expected_tax,
                     ex.tax,
+                    "rates",
                 )
             )
     if ex.total is not None and ex.tax is not None:
@@ -191,14 +208,37 @@ def _check_arithmetic(ex: InvoiceExtraction, c: ContractRecord) -> list[Finding]
     return findings
 
 
-def compare(ex: InvoiceExtraction, contract: ContractRecord) -> list[Finding]:
-    """All problems found on a trusted extraction. An empty list means the invoice is clean."""
-    return (
+def compare_with_evidence(
+    ex: InvoiceExtraction, contract: ContractRecord
+) -> ComparisonResult:
+    """Return comparison findings and the contract clauses actually checked."""
+    checked: list[ClauseRef] = []
+
+    def record_clause(clause_type: str) -> None:
+        clause = contract.clauses.get(clause_type)
+        if clause is not None and clause not in checked:
+            checked.append(clause)
+
+    if ex.invoice_date is not None:
+        record_clause("validity")
+    if ex.lines:
+        record_clause("rates")
+        record_clause("volume_cap")
+    elif ex.tax is not None:
+        record_clause("rates")
+
+    findings = (
         _check_validity(ex, contract)
         + _check_rates(ex, contract)
         + _check_cap(ex, contract)
         + _check_arithmetic(ex, contract)
     )
+    return ComparisonResult(findings=findings, checked_clauses=checked)
+
+
+def compare(ex: InvoiceExtraction, contract: ContractRecord) -> list[Finding]:
+    """Compatibility wrapper: return only the comparison findings."""
+    return compare_with_evidence(ex, contract).findings
 
 
 def unknown_vendor_finding(vendor: str | None) -> Finding:

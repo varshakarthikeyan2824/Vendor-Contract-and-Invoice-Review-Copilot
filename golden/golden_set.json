@@ -962,7 +962,7 @@
     "expected_findings": [
       {
         "type": "arithmetic",
-        "citation": "SVC-SafeGuard-2026, Clause 3 Rates and Taxes"
+        "citation": "Invoice AR/508"
       }
     ],
     "needs_controller": false,
@@ -1001,7 +1001,7 @@
     "expected_findings": [
       {
         "type": "arithmetic",
-        "citation": "SVC-Apex-2026, Clause 3 Rates and Taxes"
+        "citation": "Invoice AR/193"
       }
     ],
     "needs_controller": false,
@@ -1033,7 +1033,7 @@
     "expected_findings": [
       {
         "type": "arithmetic",
-        "citation": "MSA-Nimbus-2026, Clause 3 Rates and Taxes"
+        "citation": "Invoice AR/263"
       }
     ],
     "needs_controller": false,
@@ -1079,7 +1079,7 @@
     "expected_findings": [
       {
         "type": "arithmetic",
-        "citation": "MSA-Brightwave-2026, Clause 4 Rates and Taxes"
+        "citation": "Invoice AR/490"
       }
     ],
     "needs_controller": false,
