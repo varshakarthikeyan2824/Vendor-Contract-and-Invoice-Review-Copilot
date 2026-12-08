@@ -19,6 +19,90 @@ from app.extraction.schema import InvoiceExtraction
 
 PROCESSABLE = ("extracted", "needs_human_review", "clean", "flagged")
 
+def _normalize_invoice_number(value: str | None) -> str:
+    """Normalize invoice numbers for exact comparisons."""
+    if not value:
+        return ""
+    return value.casefold().replace(" ", "").replace("-", "")
+
+
+def find_duplicate_findings(
+    conn: Connection,
+    user: User,
+    invoice_id: int,
+    vendor: str | None,
+    invoice_number: str | None,
+    invoice_date,
+    total,
+) -> list[Finding]:
+    """Find exact invoice-number matches and possible amount/date duplicates."""
+    if not vendor:
+        return []
+
+    sql = """
+        SELECT id, invoice_number, invoice_date, total, department
+        FROM invoices
+        WHERE id != %s
+          AND LOWER(BTRIM(vendor)) = LOWER(BTRIM(%s))
+          AND status IN ('clean', 'flagged')
+    """
+    params: list = [invoice_id, vendor]
+
+    allowed = visible_department(user)
+    if allowed is not None:
+        sql += " AND department = %s"
+        params.append(allowed)
+
+    sql += " ORDER BY id"
+
+    candidates = conn.execute(sql, params).fetchall()
+    findings = []
+
+    current_number = _normalize_invoice_number(invoice_number)
+
+    # Rule 1: exact normalized invoice-number match.
+    if current_number:
+        for candidate in candidates:
+            if _normalize_invoice_number(candidate["invoice_number"]) == current_number:
+                findings.append(
+                    Finding(
+                        type="duplicate_invoice",
+                        explanation=(
+                            f"Invoice number matches previously processed invoice "
+                            f"#{candidate['id']} from the same vendor."
+                        ),
+                        expected="A unique invoice number",
+                        actual=invoice_number,
+                    )
+                )
+                break
+
+    # Rule 2: same vendor and amount within 30 days.
+    if total is not None and invoice_date is not None:
+        for candidate in candidates:
+            if (
+                candidate["total"] is not None
+                and candidate["total"] == total
+                and candidate["invoice_date"] is not None
+                and abs((candidate["invoice_date"] - invoice_date).days) <= 30
+                and _normalize_invoice_number(candidate["invoice_number"]) != current_number
+            ):
+                findings.append(
+                    Finding(
+                        type="possible_duplicate",
+                        explanation=(
+                            f"Same vendor and invoice amount as previously processed "
+                            f"invoice #{candidate['id']}, dated {candidate['invoice_date']}. "
+                            "Please verify whether this is a duplicate."
+                        ),
+                        expected="A unique invoice transaction",
+                        actual=f"Amount {total}",
+                    )
+                )
+                break
+
+    return findings
+
 @dataclass
 class ProcessResult:
     invoice_id: int
@@ -61,6 +145,18 @@ def process_invoice(conn: Connection, user: User, invoice_id: int) -> ProcessRes
             comparison = compare_with_evidence(ex, contract)
             findings = comparison.findings
             checked_clauses = comparison.checked_clauses
+
+        findings.extend(
+            find_duplicate_findings(
+                conn,
+                user,
+                invoice_id,
+                ex.vendor,
+                ex.invoice_number,
+                ex.invoice_date,
+                ex.total,
+            )
+        )
 
         status = "flagged" if findings else "clean"
     conn.execute("DELETE FROM findings WHERE invoice_id = %s", (invoice_id,))

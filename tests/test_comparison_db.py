@@ -27,13 +27,18 @@ def db(conn, fake_embed):
     return conn
 
 
-def store(conn, g, **changes) -> int:
-    """Save an invoice as extraction would. `changes` edit the extracted values first."""
+def store(conn, g, *, source_file=None, **changes) -> int:
+    """Save an invoice as extraction would, optionally using a unique source filename."""
     result = extract_invoice(INVOICES / g["file"], FakeChat(answer_for(g)))
     if changes:
         ex = result.extraction.model_copy(update=changes)
         result = ExtractionResult(ex, [], 1.0, False, "pdf_text", 1)
-    return save_extraction(conn, result, g["file"])
+
+    return save_extraction(
+        conn,
+        result,
+        source_file or g["file"],
+    )
 
 
 # ---- finding the contract -------------------------------------------------------------
@@ -117,6 +122,47 @@ def test_picks_the_contract_valid_on_the_invoice_date(db):
 
 # ---- processing an invoice ------------------------------------------------------------
 
+
+def test_duplicate_invoice_number_is_flagged(db):
+    g = golden("clean")
+
+    first = store(db, g, source_file="duplicate-original.pdf")
+    process_invoice(db, get_user(db, "controller"), first)
+
+    second = store(
+        db,
+        g,
+        source_file="duplicate-copy.pdf",
+        invoice_number=" " + g["expected_extraction"]["invoice_number"].lower() + " ",
+    )
+
+    result = process_invoice(db, get_user(db, "controller"), second)
+
+    assert result.status == "flagged"
+    assert "duplicate_invoice" in [f.type for f in result.findings]
+
+
+def test_same_vendor_and_amount_within_30_days_is_flagged(db):
+    g = golden("clean")
+    ex = g["expected_extraction"]
+
+    first = store(db, g, source_file="amount-original.pdf")
+    process_invoice(db, get_user(db, "controller"), first)
+
+    second = store(
+        db,
+        g,
+        source_file="amount-copy.pdf",
+        invoice_number="DIFFERENT-TEST-NUMBER",
+        invoice_date=date.fromisoformat(ex["invoice_date"]).replace(
+            day=date.fromisoformat(ex["invoice_date"]).day - 1
+        ),
+    )
+
+    result = process_invoice(db, get_user(db, "controller"), second)
+
+    assert result.status == "flagged"
+    assert "possible_duplicate" in [f.type for f in result.findings]
 
 def test_clean_invoice_becomes_clean_with_no_findings(db):
     inv = store(db, golden("clean"))
